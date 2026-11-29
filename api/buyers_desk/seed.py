@@ -190,6 +190,8 @@ def seed(client: Any) -> dict[str, int]:
     api.call("post", f"/engagements/{e4}/benefits", json={"provider": "Reyes Conveyancing (synthetic)", "benefit": "Referral fee (synthetic)", "disclosed": True, "acknowledged": True, "client_chose_freely": True})
     api.call("post", f"/engagements/{e4}/brief/approvals", json={"approved_by": "Client (synthetic)", "via": "client", "note": "Agreed by phone"})
     api.call("post", f"/engagements/{e4}/instructions", json={"instruction": "Bid up to the agreed ceiling at auction (synthetic)", "given_by": "Client (synthetic)", "via": "client"})
+    for approved in (e1, e2):
+        api.call("post", f"/engagements/{approved}/brief/approvals", json={"approved_by": "Client (synthetic)", "via": "client", "note": "Agreed in the last conversation"})
     # e2: a held appointment that handed the engagement to the closer, and a booked one still to come.
     held = api.call("post", f"/engagements/{e2}/appointments", json={"booked_by": "Sam Setter", "host": "Cleo Closer", "attendee": "Client (synthetic)", "scheduled_at": f"{day(-3)}T10:00:00+11:00"})
     api.call("put", f"/appointments/{held['id']}/outcome", json={"outcome": "held"})

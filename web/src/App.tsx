@@ -12,6 +12,8 @@ import { PersonPage } from "./pages/PersonPage";
 import { NewOpportunity } from "./pages/NewOpportunity";
 import { SettingsPage } from "./pages/SettingsPage";
 import { EnquiriesPage } from "./pages/EnquiriesPage";
+import { TodayPage } from "./pages/TodayPage";
+import { ReviewPage } from "./pages/ReviewPage";
 import { CreditPage } from "./pages/CreditPage";
 import { FunnelPage } from "./pages/FunnelPage";
 import { CapacityPage } from "./pages/CapacityPage";
@@ -23,26 +25,34 @@ export function App() {
         <div className="logo">Buyers desk</div>
         <nav aria-label="Main">
           <NavLink to="/" end>
-            Engagements
+            Today
           </NavLink>
+          <p className="navgroup">Work</p>
+          <NavLink to="/engagements">Engagements</NavLink>
           <NavLink to="/enquiries">Enquiries</NavLink>
           <NavLink to="/pipeline">Pipeline</NavLink>
+          <NavLink to="/tasks">Tasks</NavLink>
+          <p className="navgroup">People</p>
+          <NavLink to="/people">Clients</NavLink>
+          <NavLink to="/professionals">Professionals</NavLink>
+          <p className="navgroup">Insight</p>
           <NavLink to="/funnel">Conversion</NavLink>
           <NavLink to="/capacity">Capacity</NavLink>
           <NavLink to="/credit">Credit</NavLink>
-          <NavLink to="/tasks">Tasks</NavLink>
-          <NavLink to="/people">Clients</NavLink>
-          <NavLink to="/professionals">Professionals</NavLink>
-          <NavLink to="/integrations">Integrations</NavLink>
-          <NavLink to="/feedback">Feedback</NavLink>
+          <p className="navgroup">Setup</p>
           <NavLink to="/settings">Settings</NavLink>
+          <NavLink to="/integrations">Integrations</NavLink>
+          <NavLink to="/review">Review</NavLink>
+          <NavLink to="/feedback">Feedback</NavLink>
           <NavLink to="/new">New opportunity</NavLink>
         </nav>
         <p className="rail-note">Local workspace · synthetic material only</p>
       </aside>
       <main className="content">
         <Routes>
-          <Route path="/" element={<EngagementList />} />
+          <Route path="/" element={<TodayPage />} />
+          <Route path="/engagements" element={<EngagementList />} />
+          <Route path="/review" element={<ReviewPage />} />
           <Route path="/enquiries" element={<EnquiriesPage />} />
           <Route path="/pipeline" element={<PipelinePage />} />
           <Route path="/funnel" element={<FunnelPage />} />

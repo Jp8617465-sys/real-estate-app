@@ -15,7 +15,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Connection
 
 from buyers_desk import brands
-from buyers_desk.engagements import Conn, _read, create_buying_opportunity
+from buyers_desk.engagements import LOCAL_AGENT, Conn, _read, create_buying_opportunity
 from buyers_desk.paging import PageDep, paginate
 from buyers_desk.people import open_opportunity
 from buyers_desk.schemas import HouseholdOpportunity, NewBuyingOpportunity, NewClient
@@ -25,7 +25,7 @@ router = APIRouter(prefix="/api/v1", tags=["enquiries"])
 OUTCOMES = ("opportunity_opened", "logged_on_open_engagement", "needs_review")
 COLUMNS = (
     "id, received_at, source, brand, external_id, name, email, mobile, message, budget_aud, outcome, reason, "
-    "person_id, engagement_id"
+    "person_id, engagement_id, resolved_at, resolution"
 )
 
 
@@ -83,6 +83,8 @@ class EnquiryView(BaseModel):
     reason: str
     person_id: UUID | None
     engagement_id: UUID | None
+    resolved_at: datetime | None = None
+    resolution: str | None = None
     duplicate_delivery: bool = False
 
 
@@ -227,6 +229,52 @@ def receive_crm_enquiry(body: CrmPayload, request: Request, response: Response, 
             message=p.message,
         ),
     )
+
+
+class Resolve(BaseModel):
+    name: str | None = None
+    email: str | None = None
+    mobile: str | None = None
+    dismiss: bool = False
+    reason: str | None = None
+
+
+@router.post("/enquiries/{enquiry_id}/resolve", response_model=EnquiryView)
+def resolve_enquiry(enquiry_id: UUID, body: Resolve, request: Request, response: Response, conn: Conn) -> EnquiryView:
+    """Complete an enquiry that was held for review (a new enquiry is recorded with the missing details), or dismiss it."""
+    row = conn.execute(text(f"SELECT {COLUMNS} FROM enquiries WHERE id = :id"), {"id": enquiry_id}).mappings().first()
+    if row is None:
+        raise HTTPException(status_code=404, detail="No such enquiry")
+    if row["outcome"] != "needs_review" or row["resolved_at"] is not None:
+        raise HTTPException(status_code=409, detail="This enquiry is not waiting for review")
+    if body.dismiss:
+        reason = _clean(body.reason)
+        if reason is None:
+            raise HTTPException(status_code=422, detail="Say why it is dismissed (for example spam or a duplicate)")
+        conn.execute(
+            text("UPDATE enquiries SET resolved_at = now(), resolved_by = :by, resolution = :r WHERE id = :id"),
+            {"by": LOCAL_AGENT, "r": f"Dismissed: {reason}", "id": enquiry_id},
+        )
+        return _view(conn.execute(text(f"SELECT {COLUMNS} FROM enquiries WHERE id = :id"), {"id": enquiry_id}).mappings().one())
+    name, email, mobile = _clean(body.name) or row["name"], _clean(body.email) or row["email"], _clean(body.mobile) or row["mobile"]
+    if not any((_clean(body.name), _clean(body.email), _clean(body.mobile))):
+        raise HTTPException(status_code=422, detail="Give the missing details, or dismiss the enquiry with a reason")
+    missing = []
+    if not name:
+        missing.append("a name")
+    if not email and not mobile:
+        missing.append("contact details (an email or a mobile)")
+    if missing:
+        raise HTTPException(status_code=422, detail="Still missing " + " and ".join(missing) + ". Add them or dismiss the enquiry")
+    result = _receive(
+        conn, request, response,
+        NewEnquiry(source=row["source"], brand=row["brand"], external_id=None, name=name, email=email, mobile=mobile, message=row["message"], budget_aud=row["budget_aud"]),
+    )
+    conn.execute(
+        text("UPDATE enquiries SET resolved_at = now(), resolved_by = :by, resolution = :r WHERE id = :id"),
+        {"by": LOCAL_AGENT, "r": f"Completed: {result.outcome.replace('_', ' ')} (enquiry {result.id})", "id": enquiry_id},
+    )
+    return result
 
 
 @router.get("/enquiries/feeds", response_model=list[Feed])
