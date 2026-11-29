@@ -8,6 +8,7 @@ import { TasksPanel } from "./TasksPanel";
 import { MilestonesPanel } from "./MilestonesPanel";
 import { AppointmentsPanel } from "./AppointmentsPanel";
 import { DeliveryPanel } from "./DeliveryPanel";
+import { ReadinessPanel } from "./ReadinessPanel";
 import { CallPanel } from "./CallPanel";
 import { ProfessionalsPanel } from "./ProfessionalsPanel";
 import { ShortlistPanel } from "./ShortlistPanel";
@@ -194,6 +195,7 @@ export function EngagementPage() {
         )}
       </section>
       <AppointmentsPanel engagementId={engagement.id} onChanged={() => setVersion((v) => v + 1)} />
+      <ReadinessPanel engagementId={engagement.id} />
       <DeliveryPanel engagementId={engagement.id} onChanged={() => setVersion((v) => v + 1)} />
       <MilestonesPanel engagementId={engagement.id} />
       <BriefPanel engagementId={engagement.id} />

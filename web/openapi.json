@@ -264,6 +264,56 @@
         "title": "AttachProperty",
         "type": "object"
       },
+      "Benefit": {
+        "properties": {
+          "acknowledged": {
+            "title": "Acknowledged",
+            "type": "boolean"
+          },
+          "benefit": {
+            "title": "Benefit",
+            "type": "string"
+          },
+          "client_chose_freely": {
+            "title": "Client Chose Freely",
+            "type": "boolean"
+          },
+          "disclosed": {
+            "title": "Disclosed",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "recorded_by": {
+            "title": "Recorded By",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "benefit",
+          "disclosed",
+          "acknowledged",
+          "client_chose_freely",
+          "id",
+          "recorded_by",
+          "recorded_at"
+        ],
+        "title": "Benefit",
+        "type": "object"
+      },
       "Board": {
         "properties": {
           "columns": {
@@ -2953,6 +3003,141 @@
         "title": "IntegrationInfo",
         "type": "object"
       },
+      "ItemUpdate": {
+        "properties": {
+          "evidence_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Ref"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "reviewer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "ItemUpdate",
+        "type": "object"
+      },
+      "ItemView": {
+        "properties": {
+          "evidence_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Ref"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "reviewer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer"
+          },
+          "sensitive": {
+            "title": "Sensitive",
+            "type": "boolean"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "updated_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated By"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "status",
+          "evidence_ref",
+          "reviewer",
+          "note",
+          "sensitive",
+          "updated_by",
+          "updated_at"
+        ],
+        "title": "ItemView",
+        "type": "object"
+      },
       "LastResult": {
         "properties": {
           "ok": {
@@ -3340,6 +3525,39 @@
           "via"
         ],
         "title": "NewApproval",
+        "type": "object"
+      },
+      "NewBenefit": {
+        "properties": {
+          "acknowledged": {
+            "title": "Acknowledged",
+            "type": "boolean"
+          },
+          "benefit": {
+            "title": "Benefit",
+            "type": "string"
+          },
+          "client_chose_freely": {
+            "title": "Client Chose Freely",
+            "type": "boolean"
+          },
+          "disclosed": {
+            "title": "Disclosed",
+            "type": "boolean"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "benefit",
+          "disclosed",
+          "acknowledged",
+          "client_chose_freely"
+        ],
+        "title": "NewBenefit",
         "type": "object"
       },
       "NewBriefValue": {
@@ -5510,6 +5728,61 @@
         "title": "QuoteView",
         "type": "object"
       },
+      "Readiness": {
+        "properties": {
+          "benefits": {
+            "items": {
+              "$ref": "#/components/schemas/Benefit"
+            },
+            "title": "Benefits",
+            "type": "array"
+          },
+          "benefits_needing_attention": {
+            "title": "Benefits Needing Attention",
+            "type": "integer"
+          },
+          "id_check_deadline": {
+            "$ref": "#/components/schemas/IdCheckDeadline"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ItemView"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "not_ready_flag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Not Ready Flag"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "ready": {
+            "title": "Ready",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "ready",
+          "not_ready_flag",
+          "id_check_deadline",
+          "benefits",
+          "benefits_needing_attention",
+          "note"
+        ],
+        "title": "Readiness",
+        "type": "object"
+      },
       "Reason": {
         "properties": {
           "code": {
@@ -6435,6 +6708,73 @@
         "title": "TaskView",
         "type": "object"
       },
+      "TemplateEdit": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TemplateItem"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "TemplateEdit",
+        "type": "object"
+      },
+      "TemplateItem": {
+        "properties": {
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "title": "TemplateItem",
+        "type": "object"
+      },
+      "TemplateView": {
+        "properties": {
+          "default": {
+            "title": "Default",
+            "type": "boolean"
+          },
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "default"
+        ],
+        "title": "TemplateView",
+        "type": "object"
+      },
       "TimelineEvent": {
         "properties": {
           "at": {
@@ -6721,6 +7061,74 @@
         "summary": "Choose Profile",
         "tags": [
           "agency"
+        ]
+      }
+    },
+    "/api/v1/agency/readiness-template": {
+      "get": {
+        "operationId": "get_template_api_v1_agency_readiness_template_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TemplateView"
+                  },
+                  "title": "Response Get Template Api V1 Agency Readiness Template Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Template",
+        "tags": [
+          "readiness"
+        ]
+      },
+      "put": {
+        "operationId": "put_template_api_v1_agency_readiness_template_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateEdit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TemplateView"
+                  },
+                  "title": "Response Put Template Api V1 Agency Readiness Template Put",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Template",
+        "tags": [
+          "readiness"
         ]
       }
     },
@@ -7234,6 +7642,59 @@
         "summary": "Appointment Changes",
         "tags": [
           "appointments"
+        ]
+      }
+    },
+    "/api/v1/engagements/{engagement_id}/benefits": {
+      "post": {
+        "operationId": "add_benefit_api_v1_engagements__engagement_id__benefits_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewBenefit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Benefit"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Benefit",
+        "tags": [
+          "readiness"
         ]
       }
     },
@@ -8721,6 +9182,111 @@
         "summary": "Set Check",
         "tags": [
           "properties"
+        ]
+      }
+    },
+    "/api/v1/engagements/{engagement_id}/readiness": {
+      "get": {
+        "operationId": "get_readiness_api_v1_engagements__engagement_id__readiness_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Readiness",
+        "tags": [
+          "readiness"
+        ]
+      }
+    },
+    "/api/v1/engagements/{engagement_id}/readiness/{key}": {
+      "put": {
+        "operationId": "set_item_api_v1_engagements__engagement_id__readiness__key__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ItemUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Item",
+        "tags": [
+          "readiness"
         ]
       }
     },

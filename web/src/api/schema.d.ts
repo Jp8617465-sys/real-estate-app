@@ -73,6 +73,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/agency/readiness-template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Template */
+        get: operations["get_template_api_v1_agency_readiness_template_get"];
+        /** Put Template */
+        put: operations["put_template_api_v1_agency_readiness_template_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/appointments/{appointment_id}/outcome": {
         parameters: {
             query?: never;
@@ -205,6 +223,23 @@ export interface paths {
         get: operations["appointment_changes_api_v1_engagements__engagement_id__appointments_changes_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/benefits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Benefit */
+        post: operations["add_benefit_api_v1_engagements__engagement_id__benefits_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -604,6 +639,40 @@ export interface paths {
         get?: never;
         /** Set Check */
         put: operations["set_check_api_v1_engagements__engagement_id__properties__ep_id__checks_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/readiness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Readiness */
+        get: operations["get_readiness_api_v1_engagements__engagement_id__readiness_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/readiness/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Item */
+        put: operations["set_item_api_v1_engagements__engagement_id__readiness__key__put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1515,6 +1584,31 @@ export interface components {
              * @enum {string}
              */
             status: "considering" | "shortlisted" | "inspecting" | "held" | "offered" | "purchased" | "passed" | "missed";
+        };
+        /** Benefit */
+        Benefit: {
+            /** Acknowledged */
+            acknowledged: boolean;
+            /** Benefit */
+            benefit: string;
+            /** Client Chose Freely */
+            client_chose_freely: boolean;
+            /** Disclosed */
+            disclosed: boolean;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Provider */
+            provider: string;
+            /**
+             * Recorded At
+             * Format: date-time
+             */
+            recorded_at: string;
+            /** Recorded By */
+            recorded_by: string;
         };
         /** Board */
         Board: {
@@ -2456,6 +2550,38 @@ export interface components {
             /** Synthetic */
             synthetic: boolean;
         };
+        /** ItemUpdate */
+        ItemUpdate: {
+            /** Evidence Ref */
+            evidence_ref?: string | null;
+            /** Note */
+            note?: string | null;
+            /** Reviewer */
+            reviewer?: string | null;
+            /** Status */
+            status: string;
+        };
+        /** ItemView */
+        ItemView: {
+            /** Evidence Ref */
+            evidence_ref: string | null;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Note */
+            note: string | null;
+            /** Reviewer */
+            reviewer: string | null;
+            /** Sensitive */
+            sensitive: boolean;
+            /** Status */
+            status: string;
+            /** Updated At */
+            updated_at: string | null;
+            /** Updated By */
+            updated_by: string | null;
+        };
         /** LastResult */
         LastResult: {
             /** Ok */
@@ -2593,6 +2719,19 @@ export interface components {
             note?: string | null;
             /** Via */
             via: string;
+        };
+        /** NewBenefit */
+        NewBenefit: {
+            /** Acknowledged */
+            acknowledged: boolean;
+            /** Benefit */
+            benefit: string;
+            /** Client Chose Freely */
+            client_chose_freely: boolean;
+            /** Disclosed */
+            disclosed: boolean;
+            /** Provider */
+            provider: string;
         };
         /** NewBriefValue */
         NewBriefValue: {
@@ -3223,6 +3362,22 @@ export interface components {
             /** Time */
             time: string;
         };
+        /** Readiness */
+        Readiness: {
+            /** Benefits */
+            benefits: components["schemas"]["Benefit"][];
+            /** Benefits Needing Attention */
+            benefits_needing_attention: number;
+            id_check_deadline: components["schemas"]["IdCheckDeadline"];
+            /** Items */
+            items: components["schemas"]["ItemView"][];
+            /** Not Ready Flag */
+            not_ready_flag: string | null;
+            /** Note */
+            note: string;
+            /** Ready */
+            ready: boolean;
+        };
         /** Reason */
         Reason: {
             /** Code */
@@ -3525,6 +3680,37 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** TemplateEdit */
+        TemplateEdit: {
+            /** Items */
+            items: components["schemas"]["TemplateItem"][];
+        };
+        /** TemplateItem */
+        TemplateItem: {
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
+        /** TemplateView */
+        TemplateView: {
+            /** Default */
+            default: boolean;
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
         /** TimelineEvent */
         TimelineEvent: {
             /**
@@ -3698,6 +3884,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AgencyConfig"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_template_api_v1_agency_readiness_template_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateView"][];
+                };
+            };
+        };
+    };
+    put_template_api_v1_agency_readiness_template_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemplateEdit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateView"][];
                 };
             };
             /** @description Validation Error */
@@ -4028,6 +4267,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ChangeLogEntry"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_benefit_api_v1_engagements__engagement_id__benefits_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewBenefit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Benefit"];
                 };
             };
             /** @description Validation Error */
@@ -4992,6 +5266,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EngagementProperty"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_readiness_api_v1_engagements__engagement_id__readiness_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Readiness"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_item_api_v1_engagements__engagement_id__readiness__key__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Readiness"];
                 };
             };
             /** @description Validation Error */
