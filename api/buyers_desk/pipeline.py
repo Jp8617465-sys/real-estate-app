@@ -67,7 +67,10 @@ def stage_history(engagement_id: UUID, conn: Conn) -> list[ChangeLogEntry]:
 
 
 @router.get("/pipeline", response_model=Board)
-def board(conn: Conn) -> Board:
+def board(conn: Conn, brand: str | None = None) -> Board:
+    from buyers_desk.brands import filter_key
+
+    key = filter_key(conn, brand)
     rows: list[dict[str, Any]] = [
         dict(r)
         for r in conn.execute(
@@ -77,8 +80,9 @@ def board(conn: Conn) -> Board:
                 "COALESCE((SELECT array_agg(p.name ORDER BY p.created_at, p.id) FROM engagement_clients ec "
                 "          JOIN persons p ON p.id = ec.person_id WHERE ec.engagement_id = e.id), '{}') AS client_names "
                 "FROM engagements e JOIN households h ON h.id = e.household_id "
-                "LEFT JOIN buyer_briefs b ON b.engagement_id = e.id ORDER BY e.stage_changed_at, e.id"
-            )
+                "LEFT JOIN buyer_briefs b ON b.engagement_id = e.id WHERE (CAST(:brand AS text) IS NULL OR e.brand = :brand) ORDER BY e.stage_changed_at, e.id"
+            ),
+            {"brand": key},
         ).mappings()
     ]
     columns = [

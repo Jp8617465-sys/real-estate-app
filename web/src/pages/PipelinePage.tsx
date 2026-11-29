@@ -8,9 +8,14 @@ type Board = components["schemas"]["Board"];
 
 export function PipelinePage() {
   const [board, setBoard] = useState<Board | null>(null);
+  const [brands, setBrands] = useState<components["schemas"]["BrandView"][]>([]);
+  const [brand, setBrand] = useState("");
   useEffect(() => {
-    api.GET("/api/v1/pipeline").then(({ data }) => data && setBoard(data));
+    api.GET("/api/v1/agency/brands").then(({ data }) => data && setBrands(data));
   }, []);
+  useEffect(() => {
+    api.GET("/api/v1/pipeline", { params: { query: brand ? { brand } : {} } }).then(({ data }) => data && setBoard(data));
+  }, [brand]);
   if (!board) return null;
   const shown = board.columns.filter((c) => c.group !== "closed" || c.engagements.length > 0);
   return (
@@ -18,6 +23,16 @@ export function PipelinePage() {
       <div className="eyebrow">Pipeline</div>
       <h1>Every engagement, by stage</h1>
       <p className="muted">Stages are provisional until the pilot agency confirms them.</p>
+      {brands.length > 0 && (
+        <div className="edit">
+          <select value={brand} onChange={(e) => setBrand(e.target.value)} aria-label="Brand">
+            <option value="">All brands</option>
+            {brands.map((b) => (
+              <option key={b.key} value={b.key}>{b.name}</option>
+            ))}
+          </select>
+        </div>
+      )}
       <div className="board">
         {shown.map((c) => (
           <section className="column" key={c.stage}>

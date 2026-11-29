@@ -89,8 +89,11 @@ def create_buying_opportunity(body: NewBuyingOpportunity, request: Request, conn
 
 
 @router.get("", response_model=list[EngagementSummary])
-def list_engagements(conn: Conn, response: Response, page: PageDep) -> list[EngagementSummary]:
-    ids = conn.execute(text("SELECT id FROM engagements ORDER BY created_at DESC, id")).scalars().all()
+def list_engagements(conn: Conn, response: Response, page: PageDep, brand: str | None = None) -> list[EngagementSummary]:
+    from buyers_desk.brands import filter_key
+
+    key = filter_key(conn, brand)
+    ids = conn.execute(text("SELECT id FROM engagements WHERE (CAST(:b AS text) IS NULL OR brand = :b) ORDER BY created_at DESC, id"), {"b": key}).scalars().all()
     window = paginate(list(ids), response, page)
     return [_read(conn, i) for i in window]
 
@@ -103,7 +106,7 @@ def get_engagement(engagement_id: UUID, conn: Conn) -> Engagement:
 def _read(conn: Connection, engagement_id: UUID) -> Engagement:
     row = conn.execute(
         text(
-            "SELECT e.id, e.service_line, e.stage, e.created_at, e.stage_changed_at, e.closed_reason, e.owner, h.name AS household_name, "
+            "SELECT e.id, e.service_line, e.stage, e.created_at, e.stage_changed_at, e.closed_reason, e.owner, e.brand, h.name AS household_name, "
             "b.budget_aud FROM engagements e "
             "JOIN households h ON h.id = e.household_id "
             "LEFT JOIN buyer_briefs b ON b.engagement_id = e.id WHERE e.id = :id"

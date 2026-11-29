@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client";
 import type { components } from "../api/schema";
 import { ReadinessTemplate } from "./ReadinessTemplate";
+import { BrandsSettings } from "./BrandsSettings";
 
 type Config = components["schemas"]["AgencyConfig"];
 type Stage = components["schemas"]["StageSetting"];
@@ -117,6 +118,7 @@ export function SettingsPage() {
       <p>
         <button className="button primary" onClick={() => void save()}>Save settings</button>
       </p>
+      <BrandsSettings />
       <ReadinessTemplate />
       {message && <p role="status" className={message.startsWith("Saved") || message.startsWith("Profile") ? "muted" : "error"}>{message}</p>}
     </>
