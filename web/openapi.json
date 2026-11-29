@@ -15,6 +15,34 @@
         "title": "AddMember",
         "type": "object"
       },
+      "Adviser": {
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "integer"
+          },
+          "over_threshold": {
+            "title": "Over Threshold",
+            "type": "boolean"
+          },
+          "owner": {
+            "title": "Owner",
+            "type": "string"
+          },
+          "paused": {
+            "title": "Paused",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "owner",
+          "active",
+          "paused",
+          "over_threshold"
+        ],
+        "title": "Adviser",
+        "type": "object"
+      },
       "AgencyConfig": {
         "properties": {
           "appointment_outcomes": {
@@ -772,6 +800,68 @@
           "synthetic"
         ],
         "title": "CallBooked",
+        "type": "object"
+      },
+      "Capacity": {
+        "properties": {
+          "advisers": {
+            "items": {
+              "$ref": "#/components/schemas/Adviser"
+            },
+            "title": "Advisers",
+            "type": "array"
+          },
+          "agreement_to_settlement": {
+            "$ref": "#/components/schemas/Duration"
+          },
+          "as_of": {
+            "format": "date",
+            "title": "As Of",
+            "type": "string"
+          },
+          "definitions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Definitions",
+            "type": "array"
+          },
+          "engagements": {
+            "items": {
+              "$ref": "#/components/schemas/EngagementLine"
+            },
+            "title": "Engagements",
+            "type": "array"
+          },
+          "paused": {
+            "items": {
+              "$ref": "#/components/schemas/PausedLine"
+            },
+            "title": "Paused",
+            "type": "array"
+          },
+          "stale": {
+            "items": {
+              "$ref": "#/components/schemas/StaleLine"
+            },
+            "title": "Stale",
+            "type": "array"
+          },
+          "thresholds": {
+            "$ref": "#/components/schemas/Thresholds"
+          }
+        },
+        "required": [
+          "as_of",
+          "thresholds",
+          "definitions",
+          "advisers",
+          "engagements",
+          "stale",
+          "paused",
+          "agreement_to_settlement"
+        ],
+        "title": "Capacity",
         "type": "object"
       },
       "ChangeLogEntry": {
@@ -1532,6 +1622,36 @@
         "title": "DroppedView",
         "type": "object"
       },
+      "Duration": {
+        "properties": {
+          "mean_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Days"
+          },
+          "n": {
+            "title": "N",
+            "type": "integer"
+          },
+          "thin": {
+            "title": "Thin",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "n",
+          "mean_days",
+          "thin"
+        ],
+        "title": "Duration",
+        "type": "object"
+      },
       "EarlierValue": {
         "properties": {
           "quotes": {
@@ -1708,6 +1828,47 @@
           "clients"
         ],
         "title": "Engagement",
+        "type": "object"
+      },
+      "EngagementLine": {
+        "properties": {
+          "days_since_update": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Since Update"
+          },
+          "engagement_id": {
+            "format": "uuid",
+            "title": "Engagement Id",
+            "type": "string"
+          },
+          "household_name": {
+            "title": "Household Name",
+            "type": "string"
+          },
+          "owner": {
+            "title": "Owner",
+            "type": "string"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "engagement_id",
+          "household_name",
+          "owner",
+          "stage",
+          "days_since_update"
+        ],
+        "title": "EngagementLine",
         "type": "object"
       },
       "EngagementProfessionals": {
@@ -3719,6 +3880,18 @@
             "title": "Direction",
             "type": "string"
           },
+          "occurred_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occurred At"
+          },
           "subject": {
             "minLength": 1,
             "title": "Subject",
@@ -4456,6 +4629,137 @@
           "owner"
         ],
         "title": "OwnerChoice",
+        "type": "object"
+      },
+      "PauseRequest": {
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "PauseRequest",
+        "type": "object"
+      },
+      "PauseView": {
+        "properties": {
+          "engagement_id": {
+            "format": "uuid",
+            "title": "Engagement Id",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "paused_at": {
+            "format": "date-time",
+            "title": "Paused At",
+            "type": "string"
+          },
+          "paused_by": {
+            "title": "Paused By",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "resumed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resumed At"
+          }
+        },
+        "required": [
+          "id",
+          "engagement_id",
+          "reason",
+          "note",
+          "paused_by",
+          "paused_at",
+          "resumed_at"
+        ],
+        "title": "PauseView",
+        "type": "object"
+      },
+      "PausedLine": {
+        "properties": {
+          "engagement_id": {
+            "format": "uuid",
+            "title": "Engagement Id",
+            "type": "string"
+          },
+          "household_name": {
+            "title": "Household Name",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "owner": {
+            "title": "Owner",
+            "type": "string"
+          },
+          "paused_days": {
+            "title": "Paused Days",
+            "type": "integer"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "engagement_id",
+          "household_name",
+          "owner",
+          "reason",
+          "note",
+          "paused_days"
+        ],
+        "title": "PausedLine",
         "type": "object"
       },
       "Period": {
@@ -6434,6 +6738,47 @@
         "title": "StageView",
         "type": "object"
       },
+      "StaleLine": {
+        "properties": {
+          "days_since_update": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Since Update"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "engagement_id": {
+            "format": "uuid",
+            "title": "Engagement Id",
+            "type": "string"
+          },
+          "household_name": {
+            "title": "Household Name",
+            "type": "string"
+          },
+          "owner": {
+            "title": "Owner",
+            "type": "string"
+          }
+        },
+        "required": [
+          "engagement_id",
+          "household_name",
+          "owner",
+          "days_since_update",
+          "detail"
+        ],
+        "title": "StaleLine",
+        "type": "object"
+      },
       "Step": {
         "properties": {
           "count": {
@@ -6773,6 +7118,38 @@
           "default"
         ],
         "title": "TemplateView",
+        "type": "object"
+      },
+      "Thresholds": {
+        "properties": {
+          "max_active": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Active"
+          },
+          "stale_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stale Days"
+          }
+        },
+        "required": [
+          "max_active",
+          "stale_days"
+        ],
+        "title": "Thresholds",
         "type": "object"
       },
       "TimelineEvent": {
@@ -7235,6 +7612,75 @@
         "summary": "Reschedule",
         "tags": [
           "appointments"
+        ]
+      }
+    },
+    "/api/v1/capacity": {
+      "get": {
+        "operationId": "get_capacity_api_v1_capacity_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "max_active",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 1000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Active"
+            }
+          },
+          {
+            "in": "query",
+            "name": "stale_days",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 365,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Stale Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Capacity"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Capacity",
+        "tags": [
+          "capacity"
         ]
       }
     },
@@ -8802,6 +9248,59 @@
         ]
       }
     },
+    "/api/v1/engagements/{engagement_id}/pause": {
+      "post": {
+        "operationId": "pause_api_v1_engagements__engagement_id__pause_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PauseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PauseView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Pause",
+        "tags": [
+          "capacity"
+        ]
+      }
+    },
     "/api/v1/engagements/{engagement_id}/professionals": {
       "get": {
         "operationId": "engagement_professionals_api_v1_engagements__engagement_id__professionals_get",
@@ -9330,6 +9829,49 @@
         "summary": "Get Record",
         "tags": [
           "intake"
+        ]
+      }
+    },
+    "/api/v1/engagements/{engagement_id}/resume": {
+      "post": {
+        "operationId": "resume_api_v1_engagements__engagement_id__resume_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PauseView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resume",
+        "tags": [
+          "capacity"
         ]
       }
     },
