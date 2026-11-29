@@ -125,6 +125,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/capacity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Capacity */
+        get: operations["get_capacity_api_v1_capacity_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/credits": {
         parameters: {
             query?: never;
@@ -559,6 +576,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/engagements/{engagement_id}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pause */
+        post: operations["pause_api_v1_engagements__engagement_id__pause_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/engagements/{engagement_id}/professionals": {
         parameters: {
             query?: never;
@@ -691,6 +725,23 @@ export interface paths {
         get: operations["get_record_api_v1_engagements__engagement_id__record_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resume */
+        post: operations["resume_api_v1_engagements__engagement_id__resume_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1492,6 +1543,17 @@ export interface components {
              */
             person_id: string;
         };
+        /** Adviser */
+        Adviser: {
+            /** Active */
+            active: number;
+            /** Over Threshold */
+            over_threshold: boolean;
+            /** Owner */
+            owner: string;
+            /** Paused */
+            paused: number;
+        };
         /** AgencyConfig */
         AgencyConfig: {
             /** Appointment Outcomes */
@@ -1770,6 +1832,26 @@ export interface components {
             /** Uid */
             uid: string;
         };
+        /** Capacity */
+        Capacity: {
+            /** Advisers */
+            advisers: components["schemas"]["Adviser"][];
+            agreement_to_settlement: components["schemas"]["Duration"];
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Definitions */
+            definitions: string[];
+            /** Engagements */
+            engagements: components["schemas"]["EngagementLine"][];
+            /** Paused */
+            paused: components["schemas"]["PausedLine"][];
+            /** Stale */
+            stale: components["schemas"]["StaleLine"][];
+            thresholds: components["schemas"]["Thresholds"];
+        };
         /** ChangeLogEntry */
         ChangeLogEntry: {
             /**
@@ -2011,6 +2093,15 @@ export interface components {
             /** Value */
             value: string;
         };
+        /** Duration */
+        Duration: {
+            /** Mean Days */
+            mean_days: number | null;
+            /** N */
+            n: number;
+            /** Thin */
+            thin: boolean;
+        };
         /** EarlierValue */
         EarlierValue: {
             /** Quotes */
@@ -2088,6 +2179,22 @@ export interface components {
              * Format: date-time
              */
             stage_changed_at: string;
+        };
+        /** EngagementLine */
+        EngagementLine: {
+            /** Days Since Update */
+            days_since_update: number | null;
+            /**
+             * Engagement Id
+             * Format: uuid
+             */
+            engagement_id: string;
+            /** Household Name */
+            household_name: string;
+            /** Owner */
+            owner: string;
+            /** Stage */
+            stage: string;
         };
         /** EngagementProfessionals */
         EngagementProfessionals: {
@@ -2783,6 +2890,8 @@ export interface components {
              * @enum {string}
              */
             direction: "in" | "out";
+            /** Occurred At */
+            occurred_at?: string | null;
             /** Subject */
             subject: string;
         };
@@ -3004,6 +3113,57 @@ export interface components {
         OwnerChoice: {
             /** Owner */
             owner: string;
+        };
+        /** PauseRequest */
+        PauseRequest: {
+            /** Note */
+            note?: string | null;
+            /** Reason */
+            reason: string;
+        };
+        /** PauseView */
+        PauseView: {
+            /**
+             * Engagement Id
+             * Format: uuid
+             */
+            engagement_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note */
+            note: string | null;
+            /**
+             * Paused At
+             * Format: date-time
+             */
+            paused_at: string;
+            /** Paused By */
+            paused_by: string;
+            /** Reason */
+            reason: string;
+            /** Resumed At */
+            resumed_at: string | null;
+        };
+        /** PausedLine */
+        PausedLine: {
+            /**
+             * Engagement Id
+             * Format: uuid
+             */
+            engagement_id: string;
+            /** Household Name */
+            household_name: string;
+            /** Note */
+            note: string | null;
+            /** Owner */
+            owner: string;
+            /** Paused Days */
+            paused_days: number;
+            /** Reason */
+            reason: string;
         };
         /** Period */
         Period: {
@@ -3601,6 +3761,22 @@ export interface components {
             /** Label */
             label: string;
         };
+        /** StaleLine */
+        StaleLine: {
+            /** Days Since Update */
+            days_since_update: number | null;
+            /** Detail */
+            detail: string;
+            /**
+             * Engagement Id
+             * Format: uuid
+             */
+            engagement_id: string;
+            /** Household Name */
+            household_name: string;
+            /** Owner */
+            owner: string;
+        };
         /** Step */
         Step: {
             /** Count */
@@ -3710,6 +3886,13 @@ export interface components {
             key: string;
             /** Label */
             label: string;
+        };
+        /** Thresholds */
+        Thresholds: {
+            /** Max Active */
+            max_active: number | null;
+            /** Stale Days */
+            stale_days: number | null;
         };
         /** TimelineEvent */
         TimelineEvent: {
@@ -4007,6 +4190,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Appointment"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_capacity_api_v1_capacity_get: {
+        parameters: {
+            query?: {
+                max_active?: number | null;
+                stale_days?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Capacity"];
                 };
             };
             /** @description Validation Error */
@@ -5041,6 +5256,41 @@ export interface operations {
             };
         };
     };
+    pause_api_v1_engagements__engagement_id__pause_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PauseRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PauseView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     engagement_professionals_api_v1_engagements__engagement_id__professionals_get: {
         parameters: {
             query?: never;
@@ -5364,6 +5614,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EngagementRecord"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resume_api_v1_engagements__engagement_id__resume_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PauseView"];
                 };
             };
             /** @description Validation Error */

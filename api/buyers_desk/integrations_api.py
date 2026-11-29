@@ -139,10 +139,10 @@ def log_communication(engagement_id: UUID, body: NewCommunication, request: Requ
     _read(conn, engagement_id)
     row = conn.execute(
         text(
-            "INSERT INTO communications (agency_id, engagement_id, direction, channel, subject, body) VALUES (:a, :e, :d, :c, :s, :b) "
+            "INSERT INTO communications (agency_id, engagement_id, direction, channel, subject, body, occurred_at) VALUES (:a, :e, :d, :c, :s, :b, coalesce(:t, now())) "
             "RETURNING id, direction, channel, subject, body, occurred_at"
         ),
-        {"a": request.app.state.settings.agency_id, "e": engagement_id, "d": body.direction, "c": body.channel, "s": body.subject.strip(), "b": body.body},
+        {"a": request.app.state.settings.agency_id, "e": engagement_id, "d": body.direction, "c": body.channel, "s": body.subject.strip(), "b": body.body, "t": body.occurred_at},
     ).mappings().one()
     return CommunicationView(**row)
 

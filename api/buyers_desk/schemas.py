@@ -712,6 +712,7 @@ class NewCommunication(BaseModel):
     channel: Literal["email", "call", "sms", "note"]
     subject: str = Field(min_length=1)
     body: str | None = None
+    occurred_at: datetime | None = None
 
 
 class CommunicationView(BaseModel):
