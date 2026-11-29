@@ -13,6 +13,7 @@ import { NewOpportunity } from "./pages/NewOpportunity";
 import { SettingsPage } from "./pages/SettingsPage";
 import { EnquiriesPage } from "./pages/EnquiriesPage";
 import { CreditPage } from "./pages/CreditPage";
+import { FunnelPage } from "./pages/FunnelPage";
 
 export function App() {
   return (
@@ -25,6 +26,7 @@ export function App() {
           </NavLink>
           <NavLink to="/enquiries">Enquiries</NavLink>
           <NavLink to="/pipeline">Pipeline</NavLink>
+          <NavLink to="/funnel">Conversion</NavLink>
           <NavLink to="/credit">Credit</NavLink>
           <NavLink to="/tasks">Tasks</NavLink>
           <NavLink to="/people">Clients</NavLink>
@@ -41,6 +43,7 @@ export function App() {
           <Route path="/" element={<EngagementList />} />
           <Route path="/enquiries" element={<EnquiriesPage />} />
           <Route path="/pipeline" element={<PipelinePage />} />
+          <Route path="/funnel" element={<FunnelPage />} />
           <Route path="/credit" element={<CreditPage />} />
           <Route path="/professionals" element={<ProfessionalsPage />} />
           <Route path="/tasks" element={<TasksPage />} />

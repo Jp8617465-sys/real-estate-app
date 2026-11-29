@@ -700,6 +700,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/funnel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Funnel */
+        get: operations["get_funnel_api_v1_funnel_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -1893,6 +1910,17 @@ export interface components {
              */
             stage_changed_at: string;
         };
+        /** EnquiryCounts */
+        EnquiryCounts: {
+            /** Logged On Open Engagement */
+            logged_on_open_engagement: number;
+            /** Needs Review */
+            needs_review: number;
+            /** Opened */
+            opened: number;
+            /** Received */
+            received: number;
+        };
         /** EnquiryView */
         EnquiryView: {
             /** Brand */
@@ -1944,6 +1972,17 @@ export interface components {
             /** Not Available */
             not_available: string[];
             property: components["schemas"]["Property"];
+        };
+        /** ExceptionItem */
+        ExceptionItem: {
+            /** Detail */
+            detail: string;
+            /** Engagement Id */
+            engagement_id: string | null;
+            /** Household Name */
+            household_name: string | null;
+            /** Kind */
+            kind: string;
         };
         /** Fact */
         Fact: {
@@ -1999,6 +2038,34 @@ export interface components {
             partly: number;
             /** Unknown */
             unknown: number;
+        };
+        /** Funnel */
+        Funnel: {
+            /** Base */
+            base: number;
+            enquiries: components["schemas"]["EnquiryCounts"];
+            /** Exceptions */
+            exceptions: components["schemas"]["ExceptionItem"][];
+            /** Notes */
+            notes: string[];
+            /**
+             * Period End
+             * Format: date
+             */
+            period_end: string;
+            /**
+             * Period Start
+             * Format: date
+             */
+            period_start: string;
+            /** Source */
+            source: string | null;
+            /** Steps */
+            steps: components["schemas"]["Step"][];
+            /** Thin */
+            thin: boolean;
+            /** Thin Note */
+            thin_note: string | null;
         };
         /** GeoResult */
         GeoResult: {
@@ -3102,6 +3169,17 @@ export interface components {
             key: string;
             /** Label */
             label: string;
+        };
+        /** Step */
+        Step: {
+            /** Count */
+            count: number;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Rate From Previous */
+            rate_from_previous: number | null;
         };
         /** Summary */
         Summary: {
@@ -4814,6 +4892,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FeedbackView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_funnel_api_v1_funnel_get: {
+        parameters: {
+            query?: {
+                from?: string | null;
+                to?: string | null;
+                source?: string | null;
+                stalled_days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Funnel"];
                 };
             };
             /** @description Validation Error */
