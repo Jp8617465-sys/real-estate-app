@@ -1459,6 +1459,66 @@
         "title": "HouseholdView",
         "type": "object"
       },
+      "IdCheckDeadline": {
+        "properties": {
+          "basis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Basis"
+          },
+          "computed": {
+            "title": "Computed",
+            "type": "boolean"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date",
+          "basis",
+          "computed",
+          "rule",
+          "note",
+          "reason"
+        ],
+        "title": "IdCheckDeadline",
+        "type": "object"
+      },
       "IdentityCheckView": {
         "properties": {
           "created_at": {
@@ -1838,6 +1898,176 @@
           "ended_on"
         ],
         "title": "Member",
+        "type": "object"
+      },
+      "MilestoneRecord": {
+        "properties": {
+          "occurred_on": {
+            "format": "date",
+            "title": "Occurred On",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "value_aud": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Aud"
+          }
+        },
+        "required": [
+          "occurred_on"
+        ],
+        "title": "MilestoneRecord",
+        "type": "object"
+      },
+      "MilestoneVersion": {
+        "properties": {
+          "occurred_on": {
+            "format": "date",
+            "title": "Occurred On",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "value_aud": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Aud"
+          }
+        },
+        "required": [
+          "occurred_on",
+          "value_aud",
+          "source",
+          "recorded_at"
+        ],
+        "title": "MilestoneVersion",
+        "type": "object"
+      },
+      "MilestoneView": {
+        "properties": {
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/MilestoneVersion"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "occurred_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occurred On"
+          },
+          "recorded_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recorded At"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "value_aud": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Aud"
+          }
+        },
+        "required": [
+          "kind",
+          "label",
+          "occurred_on",
+          "value_aud",
+          "source",
+          "recorded_at",
+          "history"
+        ],
+        "title": "MilestoneView",
+        "type": "object"
+      },
+      "Milestones": {
+        "properties": {
+          "id_check_deadline": {
+            "$ref": "#/components/schemas/IdCheckDeadline"
+          },
+          "milestones": {
+            "items": {
+              "$ref": "#/components/schemas/MilestoneView"
+            },
+            "title": "Milestones",
+            "type": "array"
+          }
+        },
+        "required": [
+          "milestones",
+          "id_check_deadline"
+        ],
+        "title": "Milestones",
         "type": "object"
       },
       "NewBriefValue": {
@@ -5235,6 +5465,158 @@
         "summary": "Create Intake",
         "tags": [
           "intake"
+        ]
+      }
+    },
+    "/api/v1/engagements/{engagement_id}/milestones": {
+      "get": {
+        "operationId": "get_milestones_api_v1_engagements__engagement_id__milestones_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Milestones"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Milestones",
+        "tags": [
+          "milestones"
+        ]
+      }
+    },
+    "/api/v1/engagements/{engagement_id}/milestones/changes": {
+      "get": {
+        "operationId": "milestone_changes_api_v1_engagements__engagement_id__milestones_changes_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ChangeLogEntry"
+                  },
+                  "title": "Response Milestone Changes Api V1 Engagements  Engagement Id  Milestones Changes Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Milestone Changes",
+        "tags": [
+          "milestones"
+        ]
+      }
+    },
+    "/api/v1/engagements/{engagement_id}/milestones/{kind}": {
+      "put": {
+        "operationId": "record_milestone_api_v1_engagements__engagement_id__milestones__kind__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "title": "Kind",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MilestoneRecord"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Milestones"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Milestone",
+        "tags": [
+          "milestones"
         ]
       }
     },
