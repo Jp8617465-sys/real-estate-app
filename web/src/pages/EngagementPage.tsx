@@ -138,6 +138,7 @@ export function EngagementPage() {
         <h1>{engagement.household_name}</h1>
         <span className="pill">{stageLabel(engagement.stage)}</span>
         {engagement.owner && <span className="pill plain" aria-label="Engagement owner">Owner: {engagement.owner}</span>}
+        {engagement.brand && <span className="pill plain" aria-label="Engagement brand">Brand: {engagement.brand}</span>}
       </div>
       <div className="grid">
         <section className="panel">

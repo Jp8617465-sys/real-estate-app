@@ -12,6 +12,7 @@ from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy import text
 
+from buyers_desk import brands
 from buyers_desk.engagements import Conn
 
 router = APIRouter(prefix="/api/v1", tags=["funnel"])
@@ -57,6 +58,7 @@ class Funnel(BaseModel):
     period_start: date
     period_end: date
     source: str | None
+    brand: str | None
     base: int
     thin: bool
     thin_note: str | None
@@ -72,6 +74,7 @@ def get_funnel(
     start: date | None = Query(None, alias="from"),
     end: date | None = Query(None, alias="to"),
     source: str | None = None,
+    brand: str | None = None,
     stalled_days: int = Query(14, ge=0, le=365),
 ) -> Funnel:
     end = end or date.today()
@@ -79,12 +82,14 @@ def get_funnel(
     if start > end:
         raise HTTPException(status_code=422, detail="The period starts after it ends")
     src = (source or "").strip() or None
-    window = {"s": start, "e": end, "src": src}
+    brand_key = brands.filter_key(conn, brand)
+    names = [brand_key.lower(), brands.name_of(conn, brand_key).lower()] if brand_key else None
+    window = {"s": start, "e": end, "src": src, "bn": names}
 
     counts = {
         r["outcome"]: r["n"]
         for r in conn.execute(
-            text("SELECT outcome, count(*) AS n FROM enquiries WHERE received_at::date BETWEEN :s AND :e AND (CAST(:src AS text) IS NULL OR source = :src) GROUP BY outcome"),
+            text("SELECT outcome, count(*) AS n FROM enquiries WHERE received_at::date BETWEEN :s AND :e AND (CAST(:src AS text) IS NULL OR source = :src) AND (CAST(:bn AS text[]) IS NULL OR lower(brand) = ANY(CAST(:bn AS text[]))) GROUP BY outcome"),
             window,
         ).mappings()
     }
@@ -99,10 +104,10 @@ def get_funnel(
         r[0]
         for r in conn.execute(
             text(
-                "SELECT DISTINCT engagement_id FROM enquiries WHERE outcome = 'opportunity_opened' AND engagement_id IS NOT NULL "
-                "AND received_at::date BETWEEN :s AND :e AND (CAST(:src AS text) IS NULL OR source = :src)"
+                "SELECT DISTINCT q.engagement_id FROM enquiries q JOIN engagements en ON en.id = q.engagement_id WHERE q.outcome = 'opportunity_opened' AND q.engagement_id IS NOT NULL "
+                "AND q.received_at::date BETWEEN :s AND :e AND (CAST(:src AS text) IS NULL OR q.source = :src) AND (CAST(:bk AS text) IS NULL OR en.brand = :bk)"
             ),
-            window,
+            {**window, "bk": brand_key},
         )
     ]
 
@@ -131,12 +136,13 @@ def get_funnel(
         period_start=start,
         period_end=end,
         source=src,
+        brand=brand_key,
         base=base,
         thin=thin,
         thin_note=f"Thin evidence: fewer than {THIN_BELOW} opportunities in this period, so rates will swing a lot." if thin else None,
         steps=steps,
         enquiries=enquiries,
-        exceptions=_exceptions(conn, cohort if src else None, window, stalled_days),
+        exceptions=_exceptions(conn, cohort if (src or brand_key) else None, window, stalled_days),
         notes=NOTES,
     )
 

@@ -13,6 +13,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel
 from sqlalchemy import text
 
+from buyers_desk import brands
 from buyers_desk.engagements import LOCAL_AGENT, Conn, _read
 
 router = APIRouter(prefix="/api/v1", tags=["capacity"])
@@ -89,6 +90,7 @@ class Thresholds(BaseModel):
 
 class Capacity(BaseModel):
     as_of: date
+    brand: str | None
     thresholds: Thresholds
     definitions: list[str]
     advisers: list[Adviser]
@@ -137,7 +139,9 @@ def get_capacity(
     conn: Conn,
     max_active: int | None = Query(None, ge=1, le=1000),
     stale_days: int | None = Query(None, ge=0, le=365),
+    brand: str | None = None,
 ) -> Capacity:
+    brand_key = brands.filter_key(conn, brand)
     rows: list[dict[str, Any]] = [
         dict(r)
         for r in conn.execute(
@@ -147,9 +151,9 @@ def get_capacity(
                 "(current_date - (SELECT max(c.occurred_at) FROM communications c WHERE c.engagement_id = e.id)::date) AS days_since_update "
                 "FROM engagements e JOIN households h ON h.id = e.household_id "
                 "LEFT JOIN engagement_pauses p ON p.engagement_id = e.id AND p.resumed_at IS NULL "
-                "WHERE e.stage <> 'closed' ORDER BY e.created_at, e.id"
+                "WHERE e.stage <> 'closed' AND (CAST(:brand AS text) IS NULL OR e.brand = :brand) ORDER BY e.created_at, e.id"
             ),
-            {"none": NO_OWNER},
+            {"none": NO_OWNER, "brand": brand_key},
         ).mappings()
     ]
     active = [r for r in rows if not r["paused"]]
@@ -179,6 +183,7 @@ def get_capacity(
     n = int(span["n"])
     return Capacity(
         as_of=date.today(),
+        brand=brand_key,
         thresholds=Thresholds(max_active=max_active, stale_days=stale_days),
         definitions=DEFINITIONS,
         advisers=advisers,

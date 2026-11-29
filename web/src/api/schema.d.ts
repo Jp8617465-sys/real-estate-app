@@ -21,6 +21,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/agency/brands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Brands */
+        get: operations["list_brands_api_v1_agency_brands_get"];
+        put?: never;
+        /** Add Brand */
+        post: operations["add_brand_api_v1_agency_brands_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agency/brands/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit Brand */
+        put: operations["edit_brand_api_v1_agency_brands__key__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/agency/config": {
         parameters: {
             query?: never;
@@ -257,6 +292,23 @@ export interface paths {
         put?: never;
         /** Add Benefit */
         post: operations["add_benefit_api_v1_engagements__engagement_id__benefits_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/brand": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Brand */
+        put: operations["set_brand_api_v1_engagements__engagement_id__brand_put"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1714,6 +1766,31 @@ export interface components {
              */
             start: string;
         };
+        /** BrandChoice */
+        BrandChoice: {
+            /** Brand */
+            brand: string | null;
+        };
+        /** BrandEdit */
+        BrandEdit: {
+            /** Active */
+            active: boolean;
+            /** Members */
+            members: string[];
+            /** Name */
+            name: string;
+        };
+        /** BrandView */
+        BrandView: {
+            /** Active */
+            active: boolean;
+            /** Key */
+            key: string;
+            /** Members */
+            members: string[];
+            /** Name */
+            name: string;
+        };
         /** BriefChange */
         BriefChange: {
             /** Field */
@@ -1842,6 +1919,8 @@ export interface components {
              * Format: date
              */
             as_of: string;
+            /** Brand */
+            brand: string | null;
             /** Definitions */
             definitions: string[];
             /** Engagements */
@@ -2148,6 +2227,8 @@ export interface components {
         };
         /** Engagement */
         Engagement: {
+            /** Brand */
+            brand?: string | null;
             /** Budget Aud */
             budget_aud: number | null;
             /** Client Names */
@@ -2253,6 +2334,8 @@ export interface components {
         };
         /** EngagementSummary */
         EngagementSummary: {
+            /** Brand */
+            brand?: string | null;
             /** Budget Aud */
             budget_aud: number | null;
             /** Client Names */
@@ -2416,6 +2499,8 @@ export interface components {
         Funnel: {
             /** Base */
             base: number;
+            /** Brand */
+            brand: string | null;
             enquiries: components["schemas"]["EnquiryCounts"];
             /** Exceptions */
             exceptions: components["schemas"]["ExceptionItem"][];
@@ -2839,6 +2924,18 @@ export interface components {
             disclosed: boolean;
             /** Provider */
             provider: string;
+        };
+        /** NewBrand */
+        NewBrand: {
+            /** Key */
+            key: string;
+            /**
+             * Members
+             * @default []
+             */
+            members: string[];
+            /** Name */
+            name: string;
         };
         /** NewBriefValue */
         NewBriefValue: {
@@ -3974,6 +4071,94 @@ export interface operations {
             };
         };
     };
+    list_brands_api_v1_agency_brands_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrandView"][];
+                };
+            };
+        };
+    };
+    add_brand_api_v1_agency_brands_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewBrand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrandView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_brand_api_v1_agency_brands__key__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BrandEdit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrandView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_config_api_v1_agency_config_get: {
         parameters: {
             query?: never;
@@ -4208,6 +4393,7 @@ export interface operations {
             query?: {
                 max_active?: number | null;
                 stale_days?: number | null;
+                brand?: string | null;
             };
             header?: never;
             path?: never;
@@ -4305,6 +4491,7 @@ export interface operations {
     list_engagements_api_v1_engagements_get: {
         parameters: {
             query?: {
+                brand?: string | null;
                 limit?: number;
                 offset?: number;
             };
@@ -4517,6 +4704,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Benefit"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_brand_api_v1_engagements__engagement_id__brand_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BrandChoice"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Engagement"];
                 };
             };
             /** @description Validation Error */
@@ -6012,6 +6234,7 @@ export interface operations {
                 from?: string | null;
                 to?: string | null;
                 source?: string | null;
+                brand?: string | null;
                 stalled_days?: number;
             };
             header?: never;
@@ -6908,7 +7131,9 @@ export interface operations {
     };
     board_api_v1_pipeline_get: {
         parameters: {
-            query?: never;
+            query?: {
+                brand?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -6922,6 +7147,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Board"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

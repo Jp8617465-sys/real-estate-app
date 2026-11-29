@@ -452,6 +452,83 @@
         "title": "BookCall",
         "type": "object"
       },
+      "BrandChoice": {
+        "properties": {
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          }
+        },
+        "required": [
+          "brand"
+        ],
+        "title": "BrandChoice",
+        "type": "object"
+      },
+      "BrandEdit": {
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "boolean"
+          },
+          "members": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "members",
+          "active"
+        ],
+        "title": "BrandEdit",
+        "type": "object"
+      },
+      "BrandView": {
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "members": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "members",
+          "active"
+        ],
+        "title": "BrandView",
+        "type": "object"
+      },
       "BriefChange": {
         "properties": {
           "field": {
@@ -819,6 +896,17 @@
             "title": "As Of",
             "type": "string"
           },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
           "definitions": {
             "items": {
               "type": "string"
@@ -853,6 +941,7 @@
         },
         "required": [
           "as_of",
+          "brand",
           "thresholds",
           "definitions",
           "advisers",
@@ -1740,6 +1829,17 @@
       },
       "Engagement": {
         "properties": {
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
           "budget_aud": {
             "anyOf": [
               {
@@ -2054,6 +2154,17 @@
       },
       "EngagementSummary": {
         "properties": {
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
           "budget_aud": {
             "anyOf": [
               {
@@ -2526,6 +2637,17 @@
             "title": "Base",
             "type": "integer"
           },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
           "enquiries": {
             "$ref": "#/components/schemas/EnquiryCounts"
           },
@@ -2591,6 +2713,7 @@
           "period_start",
           "period_end",
           "source",
+          "brand",
           "base",
           "thin",
           "thin_note",
@@ -3719,6 +3842,32 @@
           "client_chose_freely"
         ],
         "title": "NewBenefit",
+        "type": "object"
+      },
+      "NewBrand": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "members": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Members",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name"
+        ],
+        "title": "NewBrand",
         "type": "object"
       },
       "NewBriefValue": {
@@ -7315,6 +7464,122 @@
         ]
       }
     },
+    "/api/v1/agency/brands": {
+      "get": {
+        "operationId": "list_brands_api_v1_agency_brands_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BrandView"
+                  },
+                  "title": "Response List Brands Api V1 Agency Brands Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Brands",
+        "tags": [
+          "brands"
+        ]
+      },
+      "post": {
+        "operationId": "add_brand_api_v1_agency_brands_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewBrand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Brand",
+        "tags": [
+          "brands"
+        ]
+      }
+    },
+    "/api/v1/agency/brands/{key}": {
+      "put": {
+        "operationId": "edit_brand_api_v1_agency_brands__key__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrandEdit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Edit Brand",
+        "tags": [
+          "brands"
+        ]
+      }
+    },
     "/api/v1/agency/config": {
       "get": {
         "operationId": "get_config_api_v1_agency_config_get",
@@ -7654,6 +7919,22 @@
               ],
               "title": "Stale Days"
             }
+          },
+          {
+            "in": "query",
+            "name": "brand",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Brand"
+            }
           }
         ],
         "responses": {
@@ -7808,6 +8089,22 @@
       "get": {
         "operationId": "list_engagements_api_v1_engagements_get",
         "parameters": [
+          {
+            "in": "query",
+            "name": "brand",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Brand"
+            }
+          },
           {
             "in": "query",
             "name": "limit",
@@ -8141,6 +8438,59 @@
         "summary": "Add Benefit",
         "tags": [
           "readiness"
+        ]
+      }
+    },
+    "/api/v1/engagements/{engagement_id}/brand": {
+      "put": {
+        "operationId": "set_brand_api_v1_engagements__engagement_id__brand_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrandChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Engagement"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Brand",
+        "tags": [
+          "brands"
         ]
       }
     },
@@ -10472,6 +10822,22 @@
           },
           {
             "in": "query",
+            "name": "brand",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Brand"
+            }
+          },
+          {
+            "in": "query",
             "name": "stalled_days",
             "required": false,
             "schema": {
@@ -11845,6 +12211,24 @@
     "/api/v1/pipeline": {
       "get": {
         "operationId": "board_api_v1_pipeline_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "brand",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Brand"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -11855,6 +12239,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
           }
         },
         "summary": "Board",

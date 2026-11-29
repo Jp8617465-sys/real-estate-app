@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import text
 from sqlalchemy.engine import Connection
 
+from buyers_desk import brands
 from buyers_desk.engagements import Conn, _read, create_buying_opportunity
 from buyers_desk.paging import PageDep, paginate
 from buyers_desk.people import open_opportunity
@@ -137,6 +138,17 @@ def _household_of(conn: Connection, agency: UUID | None, person_id: UUID, name: 
     return UUID(str(household_id))
 
 
+def _route_brand(conn: Connection, agency: UUID | None, engagement_id: UUID, brand: str | None) -> str:
+    """Put a new opportunity in the brand the enquiry named. Says so when the brand is not recognised."""
+    if not brands.has_brands(conn) or not brand:
+        return ""
+    key = brands.resolve(conn, brand)
+    if key is None:
+        return f" The brand {brand!r} was not recognised, so it was left without a brand."
+    brands.assign(conn, agency, engagement_id, key, None, {"kind": "enquiry", "brand": brand})
+    return f" It was placed in the {brands.name_of(conn, key)} brand."
+
+
 def _view(row: Any, duplicate: bool = False) -> EnquiryView:
     return EnquiryView(**dict(row), duplicate_delivery=duplicate)
 
@@ -170,6 +182,7 @@ def _receive(conn: Connection, request: Request, response: Response, body: NewEn
             engagement_id = opened.id
             person_id = opened.clients[0].id
             outcome, reason = "opportunity_opened", "New person: an opportunity was opened."
+            reason += _route_brand(conn, agency, engagement_id, brand)
         else:
             engagement_id = _open_engagement(conn, person_id)
             if engagement_id is not None:
@@ -179,6 +192,7 @@ def _receive(conn: Connection, request: Request, response: Response, body: NewEn
                 opened = open_opportunity(household_id, HouseholdOpportunity(budget_aud=body.budget_aud), request, conn)
                 engagement_id = opened.id
                 outcome, reason = "opportunity_opened", "Returning client: a new opportunity was opened in their household."
+                reason += _route_brand(conn, agency, engagement_id, brand)
 
     row = conn.execute(
         text(
