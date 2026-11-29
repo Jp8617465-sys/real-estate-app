@@ -73,6 +73,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/appointments/{appointment_id}/outcome": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Outcome */
+        put: operations["set_outcome_api_v1_appointments__appointment_id__outcome_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/appointments/{appointment_id}/reschedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reschedule */
+        post: operations["reschedule_api_v1_appointments__appointment_id__reschedule_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/engagements": {
         parameters: {
             query?: never;
@@ -100,6 +134,41 @@ export interface paths {
         };
         /** Get Engagement */
         get: operations["get_engagement_api_v1_engagements__engagement_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/appointments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Appointments */
+        get: operations["list_appointments_api_v1_engagements__engagement_id__appointments_get"];
+        put?: never;
+        /** Book */
+        post: operations["book_api_v1_engagements__engagement_id__appointments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/appointments/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Appointment Changes */
+        get: operations["appointment_changes_api_v1_engagements__engagement_id__appointments_changes_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1149,6 +1218,47 @@ export interface components {
             /** Stages */
             stages: components["schemas"]["StageView"][];
         };
+        /** Appointment */
+        Appointment: {
+            /** Attendee */
+            attendee: string | null;
+            /** Booked By */
+            booked_by: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Engagement Id
+             * Format: uuid
+             */
+            engagement_id: string;
+            /** Handed Off To */
+            handed_off_to?: string | null;
+            /** Host */
+            host: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Outcome */
+            outcome: string | null;
+            /** Outcome Changed At */
+            outcome_changed_at: string | null;
+            /** Outcome Changed By */
+            outcome_changed_by: string | null;
+            /**
+             * Scheduled At
+             * Format: date-time
+             */
+            scheduled_at: string;
+            /** Status */
+            status: string;
+        };
         /** AttachProperty */
         AttachProperty: {
             /**
@@ -1460,6 +1570,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /** Owner */
+            owner?: string | null;
             /** Service Line */
             service_line: string;
             /** Stage */
@@ -1545,6 +1657,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /** Owner */
+            owner?: string | null;
             /** Service Line */
             service_line: string;
             /** Stage */
@@ -1912,6 +2026,25 @@ export interface components {
             /** Label */
             label: string;
         };
+        /** NewAppointment */
+        NewAppointment: {
+            /** Attendee */
+            attendee?: string | null;
+            /** Booked By */
+            booked_by: string;
+            /** Host */
+            host: string;
+            /**
+             * Kind
+             * @default discovery_call
+             */
+            kind: string;
+            /**
+             * Scheduled At
+             * Format: date-time
+             */
+            scheduled_at: string;
+        };
         /** NewBriefValue */
         NewBriefValue: {
             /** Subject */
@@ -2116,6 +2249,11 @@ export interface components {
             source: string | null;
             /** Value */
             value: string;
+        };
+        /** OutcomeChoice */
+        OutcomeChoice: {
+            /** Outcome */
+            outcome: string;
         };
         /** PersonDetail */
         PersonDetail: {
@@ -2524,6 +2662,14 @@ export interface components {
              */
             other_person_id: string;
         };
+        /** Reschedule */
+        Reschedule: {
+            /**
+             * Scheduled At
+             * Format: date-time
+             */
+            scheduled_at: string;
+        };
         /** Section */
         Section: {
             /** Key */
@@ -2879,6 +3025,76 @@ export interface operations {
             };
         };
     };
+    set_outcome_api_v1_appointments__appointment_id__outcome_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutcomeChoice"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Appointment"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reschedule_api_v1_appointments__appointment_id__reschedule_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Reschedule"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Appointment"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_engagements_api_v1_engagements_get: {
         parameters: {
             query?: {
@@ -2962,6 +3178,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Engagement"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_appointments_api_v1_engagements__engagement_id__appointments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Appointment"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    book_api_v1_engagements__engagement_id__appointments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewAppointment"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Appointment"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    appointment_changes_api_v1_engagements__engagement_id__appointments_changes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChangeLogEntry"][];
                 };
             };
             /** @description Validation Error */

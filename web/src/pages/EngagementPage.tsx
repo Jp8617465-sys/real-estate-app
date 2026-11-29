@@ -6,6 +6,7 @@ import { money, stageLabel, when } from "../format";
 import { BriefPanel } from "./BriefPanel";
 import { TasksPanel } from "./TasksPanel";
 import { MilestonesPanel } from "./MilestonesPanel";
+import { AppointmentsPanel } from "./AppointmentsPanel";
 import { CallPanel } from "./CallPanel";
 import { ProfessionalsPanel } from "./ProfessionalsPanel";
 import { ShortlistPanel } from "./ShortlistPanel";
@@ -133,6 +134,7 @@ export function EngagementPage() {
       <div className="heading">
         <h1>{engagement.household_name}</h1>
         <span className="pill">{stageLabel(engagement.stage)}</span>
+        {engagement.owner && <span className="pill plain" aria-label="Engagement owner">Owner: {engagement.owner}</span>}
       </div>
       <div className="grid">
         <section className="panel">
@@ -190,6 +192,7 @@ export function EngagementPage() {
           </ul>
         )}
       </section>
+      <AppointmentsPanel engagementId={engagement.id} onChanged={() => setVersion((v) => v + 1)} />
       <MilestonesPanel engagementId={engagement.id} />
       <BriefPanel engagementId={engagement.id} />
       <ShortlistPanel engagementId={engagement.id} />
