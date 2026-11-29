@@ -193,6 +193,48 @@
         "title": "Appointment",
         "type": "object"
       },
+      "Approval": {
+        "properties": {
+          "approved_at": {
+            "format": "date-time",
+            "title": "Approved At",
+            "type": "string"
+          },
+          "approved_by": {
+            "title": "Approved By",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "via": {
+            "title": "Via",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "approved_by",
+          "via",
+          "note",
+          "approved_at"
+        ],
+        "title": "Approval",
+        "type": "object"
+      },
       "AttachProperty": {
         "properties": {
           "property_id": {
@@ -332,6 +374,30 @@
         "title": "BookCall",
         "type": "object"
       },
+      "BriefChange": {
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "value",
+          "recorded_at"
+        ],
+        "title": "BriefChange",
+        "type": "object"
+      },
       "BriefField": {
         "properties": {
           "group": {
@@ -402,6 +468,53 @@
           "fields"
         ],
         "title": "BriefSection",
+        "type": "object"
+      },
+      "BriefState": {
+        "properties": {
+          "current_values": {
+            "items": {
+              "$ref": "#/components/schemas/BriefValueNow"
+            },
+            "title": "Current Values",
+            "type": "array"
+          },
+          "flag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flag"
+          },
+          "last_approval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Approval"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unapproved_changes": {
+            "items": {
+              "$ref": "#/components/schemas/BriefChange"
+            },
+            "title": "Unapproved Changes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "current_values",
+          "last_approval",
+          "unapproved_changes",
+          "flag"
+        ],
+        "title": "BriefState",
         "type": "object"
       },
       "BriefValue": {
@@ -483,6 +596,54 @@
           "recorded_at"
         ],
         "title": "BriefValue",
+        "type": "object"
+      },
+      "BriefValueNow": {
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "subject",
+          "value",
+          "source",
+          "recorded_at"
+        ],
+        "title": "BriefValueNow",
         "type": "object"
       },
       "BriefView": {
@@ -610,6 +771,30 @@
           "changed_at"
         ],
         "title": "ChangeLogEntry",
+        "type": "object"
+      },
+      "CheckUpdate": {
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "CheckUpdate",
         "type": "object"
       },
       "CheckView": {
@@ -1112,6 +1297,99 @@
           "value"
         ],
         "title": "DecisionView",
+        "type": "object"
+      },
+      "Delivery": {
+        "properties": {
+          "brief": {
+            "$ref": "#/components/schemas/BriefState"
+          },
+          "client_summary": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Client Summary",
+            "type": "array"
+          },
+          "instructions": {
+            "items": {
+              "$ref": "#/components/schemas/Instruction"
+            },
+            "title": "Instructions",
+            "type": "array"
+          },
+          "next_milestone": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NextMilestone"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outstanding_checks": {
+            "title": "Outstanding Checks",
+            "type": "integer"
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner"
+          },
+          "owner_flag": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Flag"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/Properties"
+          },
+          "specialist_checks": {
+            "items": {
+              "$ref": "#/components/schemas/SpecialistCheck"
+            },
+            "title": "Specialist Checks",
+            "type": "array"
+          },
+          "specialist_note": {
+            "title": "Specialist Note",
+            "type": "string"
+          },
+          "who_acts_next": {
+            "items": {
+              "$ref": "#/components/schemas/NextAction"
+            },
+            "title": "Who Acts Next",
+            "type": "array"
+          }
+        },
+        "required": [
+          "owner",
+          "owner_flag",
+          "next_milestone",
+          "specialist_checks",
+          "outstanding_checks",
+          "specialist_note",
+          "brief",
+          "properties",
+          "who_acts_next",
+          "instructions",
+          "client_summary"
+        ],
+        "title": "Delivery",
         "type": "object"
       },
       "DisagreementView": {
@@ -2425,6 +2703,60 @@
         "title": "IdentityCheckView",
         "type": "object"
       },
+      "Instruction": {
+        "properties": {
+          "engagement_id": {
+            "format": "uuid",
+            "title": "Engagement Id",
+            "type": "string"
+          },
+          "given_at": {
+            "format": "date-time",
+            "title": "Given At",
+            "type": "string"
+          },
+          "given_by": {
+            "title": "Given By",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "instruction": {
+            "title": "Instruction",
+            "type": "string"
+          },
+          "property_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property Id"
+          },
+          "via": {
+            "title": "Via",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "engagement_id",
+          "property_id",
+          "instruction",
+          "given_by",
+          "via",
+          "given_at"
+        ],
+        "title": "Instruction",
+        "type": "object"
+      },
       "IntakeSummary": {
         "properties": {
           "created_at": {
@@ -2981,6 +3313,35 @@
         "title": "NewAppointment",
         "type": "object"
       },
+      "NewApproval": {
+        "properties": {
+          "approved_by": {
+            "title": "Approved By",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "via": {
+            "title": "Via",
+            "type": "string"
+          }
+        },
+        "required": [
+          "approved_by",
+          "via"
+        ],
+        "title": "NewApproval",
+        "type": "object"
+      },
       "NewBriefValue": {
         "properties": {
           "subject": {
@@ -3335,6 +3696,41 @@
           "kind"
         ],
         "title": "NewIdentityCheck",
+        "type": "object"
+      },
+      "NewInstruction": {
+        "properties": {
+          "given_by": {
+            "title": "Given By",
+            "type": "string"
+          },
+          "instruction": {
+            "title": "Instruction",
+            "type": "string"
+          },
+          "property_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property Id"
+          },
+          "via": {
+            "title": "Via",
+            "type": "string"
+          }
+        },
+        "required": [
+          "instruction",
+          "given_by",
+          "via"
+        ],
+        "title": "NewInstruction",
         "type": "object"
       },
       "NewIntake": {
@@ -3732,6 +4128,67 @@
         "title": "NewTask",
         "type": "object"
       },
+      "NextAction": {
+        "properties": {
+          "due_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due On"
+          },
+          "due_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Text"
+          },
+          "owner": {
+            "title": "Owner",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "owner",
+          "due_on",
+          "due_text"
+        ],
+        "title": "NextAction",
+        "type": "object"
+      },
+      "NextMilestone": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "title": "NextMilestone",
+        "type": "object"
+      },
       "OnRecord": {
         "properties": {
           "source": {
@@ -3768,6 +4225,19 @@
           "outcome"
         ],
         "title": "OutcomeChoice",
+        "type": "object"
+      },
+      "OwnerChoice": {
+        "properties": {
+          "owner": {
+            "title": "Owner",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner"
+        ],
+        "title": "OwnerChoice",
         "type": "object"
       },
       "Period": {
@@ -4332,6 +4802,43 @@
         "title": "ProfileInfo",
         "type": "object"
       },
+      "Properties": {
+        "properties": {
+          "considering": {
+            "items": {
+              "$ref": "#/components/schemas/PropertyLine"
+            },
+            "title": "Considering",
+            "type": "array"
+          },
+          "excluded": {
+            "items": {
+              "$ref": "#/components/schemas/PropertyLine"
+            },
+            "title": "Excluded",
+            "type": "array"
+          },
+          "reviewed_count": {
+            "title": "Reviewed Count",
+            "type": "integer"
+          },
+          "shortlisted": {
+            "items": {
+              "$ref": "#/components/schemas/PropertyLine"
+            },
+            "title": "Shortlisted",
+            "type": "array"
+          }
+        },
+        "required": [
+          "shortlisted",
+          "excluded",
+          "considering",
+          "reviewed_count"
+        ],
+        "title": "Properties",
+        "type": "object"
+      },
       "Property": {
         "properties": {
           "address_line": {
@@ -4498,6 +5005,41 @@
           "source"
         ],
         "title": "Property",
+        "type": "object"
+      },
+      "PropertyLine": {
+        "properties": {
+          "address": {
+            "title": "Address",
+            "type": "string"
+          },
+          "needs_reason": {
+            "title": "Needs Reason",
+            "type": "boolean"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "status",
+          "reason",
+          "needs_reason"
+        ],
+        "title": "PropertyLine",
         "type": "object"
       },
       "PropertyLookup": {
@@ -5471,6 +6013,54 @@
           "warning"
         ],
         "title": "SpeakerView",
+        "type": "object"
+      },
+      "SpecialistCheck": {
+        "properties": {
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "required": [
+          "kind",
+          "label",
+          "status",
+          "note",
+          "updated_at"
+        ],
+        "title": "SpecialistCheck",
         "type": "object"
       },
       "StageInfo": {
@@ -6690,6 +7280,59 @@
         ]
       }
     },
+    "/api/v1/engagements/{engagement_id}/brief/approvals": {
+      "post": {
+        "operationId": "approve_brief_api_v1_engagements__engagement_id__brief_approvals_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewApproval"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Approval"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Approve Brief",
+        "tags": [
+          "delivery"
+        ]
+      }
+    },
     "/api/v1/engagements/{engagement_id}/brief/values/{value_id}": {
       "delete": {
         "operationId": "remove_value_api_v1_engagements__engagement_id__brief_values__value_id__delete",
@@ -7111,6 +7754,49 @@
         ]
       }
     },
+    "/api/v1/engagements/{engagement_id}/delivery": {
+      "get": {
+        "operationId": "get_delivery_api_v1_engagements__engagement_id__delivery_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Delivery"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Delivery",
+        "tags": [
+          "delivery"
+        ]
+      }
+    },
     "/api/v1/engagements/{engagement_id}/discovery-call/book": {
       "post": {
         "operationId": "book_call_api_v1_engagements__engagement_id__discovery_call_book_post",
@@ -7251,6 +7937,104 @@
         "summary": "Engagement Enquiries",
         "tags": [
           "enquiries"
+        ]
+      }
+    },
+    "/api/v1/engagements/{engagement_id}/instructions": {
+      "get": {
+        "operationId": "list_instructions_api_v1_engagements__engagement_id__instructions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Instruction"
+                  },
+                  "title": "Response List Instructions Api V1 Engagements  Engagement Id  Instructions Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Instructions",
+        "tags": [
+          "delivery"
+        ]
+      },
+      "post": {
+        "operationId": "add_instruction_api_v1_engagements__engagement_id__instructions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewInstruction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Instruction"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Instruction",
+        "tags": [
+          "delivery"
         ]
       }
     },
@@ -7501,6 +8285,59 @@
         "summary": "Record Milestone",
         "tags": [
           "milestones"
+        ]
+      }
+    },
+    "/api/v1/engagements/{engagement_id}/owner": {
+      "put": {
+        "operationId": "set_owner_api_v1_engagements__engagement_id__owner_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnerChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Engagement"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Owner",
+        "tags": [
+          "delivery"
         ]
       }
     },
@@ -7927,6 +8764,72 @@
         "summary": "Get Record",
         "tags": [
           "intake"
+        ]
+      }
+    },
+    "/api/v1/engagements/{engagement_id}/specialist-checks/{kind}": {
+      "put": {
+        "operationId": "set_specialist_check_api_v1_engagements__engagement_id__specialist_checks__kind__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "title": "Kind",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SpecialistCheck"
+                  },
+                  "title": "Response Set Specialist Check Api V1 Engagements  Engagement Id  Specialist Checks  Kind  Put",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Specialist Check",
+        "tags": [
+          "delivery"
         ]
       }
     },
