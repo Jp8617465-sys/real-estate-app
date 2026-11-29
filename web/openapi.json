@@ -15,6 +15,72 @@
         "title": "AddMember",
         "type": "object"
       },
+      "AgencyConfig": {
+        "properties": {
+          "appointment_outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/Named"
+            },
+            "title": "Appointment Outcomes",
+            "type": "array"
+          },
+          "available_outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/Named"
+            },
+            "title": "Available Outcomes",
+            "type": "array"
+          },
+          "available_roles": {
+            "items": {
+              "$ref": "#/components/schemas/Named"
+            },
+            "title": "Available Roles",
+            "type": "array"
+          },
+          "customised": {
+            "title": "Customised",
+            "type": "boolean"
+          },
+          "profile": {
+            "title": "Profile",
+            "type": "string"
+          },
+          "profiles": {
+            "items": {
+              "$ref": "#/components/schemas/ProfileInfo"
+            },
+            "title": "Profiles",
+            "type": "array"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/components/schemas/Named"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/StageView"
+            },
+            "title": "Stages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "profile",
+          "customised",
+          "profiles",
+          "stages",
+          "roles",
+          "available_roles",
+          "appointment_outcomes",
+          "available_outcomes"
+        ],
+        "title": "AgencyConfig",
+        "type": "object"
+      },
       "AttachProperty": {
         "properties": {
           "property_id": {
@@ -558,6 +624,38 @@
           "occurred_at"
         ],
         "title": "CommunicationView",
+        "type": "object"
+      },
+      "ConfigEdit": {
+        "properties": {
+          "appointment_outcomes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Appointment Outcomes",
+            "type": "array"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/StageSetting"
+            },
+            "title": "Stages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "stages",
+          "roles",
+          "appointment_outcomes"
+        ],
+        "title": "ConfigEdit",
         "type": "object"
       },
       "ConflictView": {
@@ -2070,6 +2168,24 @@
         "title": "Milestones",
         "type": "object"
       },
+      "Named": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "title": "Named",
+        "type": "object"
+      },
       "NewBriefValue": {
         "properties": {
           "subject": {
@@ -3229,6 +3345,42 @@
           "role"
         ],
         "title": "ProfessionalView",
+        "type": "object"
+      },
+      "ProfileChoice": {
+        "properties": {
+          "profile": {
+            "title": "Profile",
+            "type": "string"
+          }
+        },
+        "required": [
+          "profile"
+        ],
+        "title": "ProfileChoice",
+        "type": "object"
+      },
+      "ProfileInfo": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "description"
+        ],
+        "title": "ProfileInfo",
         "type": "object"
       },
       "Property": {
@@ -4392,6 +4544,57 @@
         "title": "StageMove",
         "type": "object"
       },
+      "StageSetting": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "enabled"
+        ],
+        "title": "StageSetting",
+        "type": "object"
+      },
+      "StageView": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "group": {
+            "title": "Group",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "enabled",
+          "group"
+        ],
+        "title": "StageView",
+        "type": "object"
+      },
       "Summary": {
         "properties": {
           "ask": {
@@ -4763,6 +4966,132 @@
         "summary": "Describe",
         "tags": [
           "api"
+        ]
+      }
+    },
+    "/api/v1/agency/config": {
+      "get": {
+        "operationId": "get_config_api_v1_agency_config_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyConfig"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Config",
+        "tags": [
+          "agency"
+        ]
+      },
+      "put": {
+        "operationId": "edit_config_api_v1_agency_config_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfigEdit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyConfig"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Edit Config",
+        "tags": [
+          "agency"
+        ]
+      }
+    },
+    "/api/v1/agency/config/changes": {
+      "get": {
+        "operationId": "config_changes_api_v1_agency_config_changes_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ChangeLogEntry"
+                  },
+                  "title": "Response Config Changes Api V1 Agency Config Changes Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Config Changes",
+        "tags": [
+          "agency"
+        ]
+      }
+    },
+    "/api/v1/agency/profile": {
+      "put": {
+        "operationId": "choose_profile_api_v1_agency_profile_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileChoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyConfig"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Choose Profile",
+        "tags": [
+          "agency"
         ]
       }
     },

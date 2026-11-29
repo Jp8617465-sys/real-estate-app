@@ -6,6 +6,7 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, Request
 from sqlalchemy import text
 
+from buyers_desk.agency_config import DEFAULT_LABEL, enabled_stages
 from buyers_desk.engagements import Conn, _log_entered_by_hand, _read
 from buyers_desk.people import _log_change
 from buyers_desk.schemas import (
@@ -20,32 +21,19 @@ from buyers_desk.schemas import (
 
 router = APIRouter(prefix="/api/v1", tags=["pipeline"])
 
-STAGES: list[tuple[str, str, str]] = [
-    ("enquiry", "Enquiry", "sales"),
-    ("qualified", "Qualified", "sales"),
-    ("consultation", "Discovery call", "sales"),
-    ("proposal", "Proposal", "sales"),
-    ("agreed", "Agreement signed", "buying"),
-    ("searching", "Searching", "buying"),
-    ("due_diligence", "Due diligence", "buying"),
-    ("purchasing", "Purchasing", "buying"),
-    ("settled", "Settled", "buying"),
-    ("aftercare", "Aftercare", "after"),
-    ("closed", "Closed", "closed"),
-]
-KEYS = [k for k, _, _ in STAGES]
-
 
 @router.get("/pipeline/stages", response_model=list[StageInfo])
-def stages() -> list[StageInfo]:
-    return [StageInfo(key=k, label=label, group=g) for k, label, g in STAGES]
+def stages(conn: Conn) -> list[StageInfo]:
+    return [StageInfo(key=k, label=label, group=g) for k, label, g in enabled_stages(conn)]
 
 
 @router.post("/engagements/{engagement_id}/stage", response_model=Engagement)
 def move_stage(engagement_id: UUID, body: StageMove, request: Request, conn: Conn) -> Engagement:
     current = _read(conn, engagement_id)
-    if body.stage not in KEYS:
+    if body.stage not in DEFAULT_LABEL:
         raise HTTPException(status_code=422, detail=f"Unknown stage {body.stage!r}")
+    if body.stage not in [k for k, _, _ in enabled_stages(conn)]:
+        raise HTTPException(status_code=422, detail=f"{DEFAULT_LABEL[body.stage]!r} is not in use by this agency")
     if body.stage != "closed" and body.reason:
         raise HTTPException(status_code=422, detail="A reason is only for closing an engagement")
     if body.stage == "closed" and not (body.reason or "").strip():
@@ -95,6 +83,6 @@ def board(conn: Conn) -> Board:
     ]
     columns = [
         BoardColumn(stage=k, label=label, group=g, engagements=[BoardCard(**r) for r in rows if r["stage"] == k])
-        for k, label, g in STAGES
+        for k, label, g in enabled_stages(conn)
     ]
     return Board(columns=columns)

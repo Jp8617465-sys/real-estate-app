@@ -10,6 +10,7 @@ import { FeedbackPage } from "./pages/FeedbackPage";
 import { PeoplePage } from "./pages/PeoplePage";
 import { PersonPage } from "./pages/PersonPage";
 import { NewOpportunity } from "./pages/NewOpportunity";
+import { SettingsPage } from "./pages/SettingsPage";
 
 export function App() {
   return (
@@ -26,6 +27,7 @@ export function App() {
           <NavLink to="/professionals">Professionals</NavLink>
           <NavLink to="/integrations">Integrations</NavLink>
           <NavLink to="/feedback">Feedback</NavLink>
+          <NavLink to="/settings">Settings</NavLink>
           <NavLink to="/new">New opportunity</NavLink>
         </nav>
         <p className="rail-note">Local workspace · synthetic material only</p>
@@ -38,6 +40,7 @@ export function App() {
           <Route path="/tasks" element={<TasksPage />} />
           <Route path="/integrations" element={<IntegrationsPage />} />
           <Route path="/feedback" element={<FeedbackPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="/people" element={<PeoplePage />} />
           <Route path="/people/:id" element={<PersonPage />} />
           <Route path="/new" element={<NewOpportunity />} />

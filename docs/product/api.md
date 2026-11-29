@@ -20,6 +20,7 @@ The documented API the app itself uses. The machine-readable contract is `web/op
 | Clients and households | `/people`, `/people/{id}`, `/people/{id}/relationships`, `/households`, `/households/{id}/members`, `/households/{id}/opportunities` |
 | Engagements and pipeline | `/engagements`, `/engagements/{id}`, `/engagements/{id}/stage`, `/pipeline`, `/pipeline/stages` |
 | Milestones | `/engagements/{id}/milestones`, `PUT /engagements/{id}/milestones/{kind}`, `/engagements/{id}/milestones/changes`. Kinds: retainer_received, agreement_signed, exchange, settlement, closure. The response carries a computed `id_check_deadline` (AML/CTF Rules 2025 s 6-32(4); information only, not legal advice) |
+| Agency configuration | `GET /agency/config`, `PUT /agency/profile`, `PUT /agency/config`, `/agency/config/changes`. Profiles: solo, small_team, setter_closer. An agency edits stage labels, order within a phase and use, roles and appointment outcomes; keys stay fixed |
 | Brief | `/engagements/{id}/brief`, `/engagements/{id}/brief/{field}` |
 | Properties and shortlist | `/properties`, `/engagements/{id}/properties`, `.../checks` |
 | Professionals | `/professionals`, `/engagements/{id}/professionals` |
