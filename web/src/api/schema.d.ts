@@ -228,6 +228,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/engagements/{engagement_id}/brief/approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve Brief */
+        post: operations["approve_brief_api_v1_engagements__engagement_id__brief_approvals_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/engagements/{engagement_id}/brief/values/{value_id}": {
         parameters: {
             query?: never;
@@ -335,6 +352,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/engagements/{engagement_id}/delivery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Delivery */
+        get: operations["get_delivery_api_v1_engagements__engagement_id__delivery_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/engagements/{engagement_id}/discovery-call/book": {
         parameters: {
             query?: never;
@@ -380,6 +414,24 @@ export interface paths {
         get: operations["engagement_enquiries_api_v1_engagements__engagement_id__enquiries_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/instructions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Instructions */
+        get: operations["list_instructions_api_v1_engagements__engagement_id__instructions_get"];
+        put?: never;
+        /** Add Instruction */
+        post: operations["add_instruction_api_v1_engagements__engagement_id__instructions_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -448,6 +500,23 @@ export interface paths {
         get?: never;
         /** Record Milestone */
         put: operations["record_milestone_api_v1_engagements__engagement_id__milestones__kind__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/owner": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Owner */
+        put: operations["set_owner_api_v1_engagements__engagement_id__owner_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -552,6 +621,23 @@ export interface paths {
         /** Get Record */
         get: operations["get_record_api_v1_engagements__engagement_id__record_get"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/specialist-checks/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Specialist Check */
+        put: operations["set_specialist_check_api_v1_engagements__engagement_id__specialist_checks__kind__put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1397,6 +1483,25 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** Approval */
+        Approval: {
+            /**
+             * Approved At
+             * Format: date-time
+             */
+            approved_at: string;
+            /** Approved By */
+            approved_by: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Note */
+            note: string | null;
+            /** Via */
+            via: string;
+        };
         /** AttachProperty */
         AttachProperty: {
             /**
@@ -1453,6 +1558,18 @@ export interface components {
              */
             start: string;
         };
+        /** BriefChange */
+        BriefChange: {
+            /** Field */
+            field: string;
+            /**
+             * Recorded At
+             * Format: date-time
+             */
+            recorded_at: string;
+            /** Value */
+            value: string;
+        };
         /** BriefField */
         BriefField: {
             /** Group */
@@ -1479,6 +1596,16 @@ export interface components {
             /** Label */
             label: string;
         };
+        /** BriefState */
+        BriefState: {
+            /** Current Values */
+            current_values: components["schemas"]["BriefValueNow"][];
+            /** Flag */
+            flag: string | null;
+            last_approval: components["schemas"]["Approval"] | null;
+            /** Unapproved Changes */
+            unapproved_changes: components["schemas"]["BriefChange"][];
+        };
         /** BriefValue */
         BriefValue: {
             /** Basis */
@@ -1493,6 +1620,22 @@ export interface components {
             source: string;
             /** Status */
             status: string;
+            /** Subject */
+            subject: string | null;
+            /** Value */
+            value: string;
+        };
+        /** BriefValueNow */
+        BriefValueNow: {
+            /** Field */
+            field: string;
+            /**
+             * Recorded At
+             * Format: date-time
+             */
+            recorded_at: string;
+            /** Source */
+            source: string | null;
             /** Subject */
             subject: string | null;
             /** Value */
@@ -1559,6 +1702,13 @@ export interface components {
             source: {
                 [key: string]: unknown;
             };
+        };
+        /** CheckUpdate */
+        CheckUpdate: {
+            /** Note */
+            note?: string | null;
+            /** Status */
+            status: string;
         };
         /** CheckView */
         CheckView: {
@@ -1712,6 +1862,28 @@ export interface components {
             status: string;
             /** Value */
             value: string | null;
+        };
+        /** Delivery */
+        Delivery: {
+            brief: components["schemas"]["BriefState"];
+            /** Client Summary */
+            client_summary: string[];
+            /** Instructions */
+            instructions: components["schemas"]["Instruction"][];
+            next_milestone: components["schemas"]["NextMilestone"] | null;
+            /** Outstanding Checks */
+            outstanding_checks: number;
+            /** Owner */
+            owner: string | null;
+            /** Owner Flag */
+            owner_flag: string | null;
+            properties: components["schemas"]["Properties"];
+            /** Specialist Checks */
+            specialist_checks: components["schemas"]["SpecialistCheck"][];
+            /** Specialist Note */
+            specialist_note: string;
+            /** Who Acts Next */
+            who_acts_next: components["schemas"]["NextAction"][];
         };
         /** DisagreementView */
         DisagreementView: {
@@ -2182,6 +2354,32 @@ export interface components {
             /** Synthetic */
             synthetic: boolean;
         };
+        /** Instruction */
+        Instruction: {
+            /**
+             * Engagement Id
+             * Format: uuid
+             */
+            engagement_id: string;
+            /**
+             * Given At
+             * Format: date-time
+             */
+            given_at: string;
+            /** Given By */
+            given_by: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Instruction */
+            instruction: string;
+            /** Property Id */
+            property_id: string | null;
+            /** Via */
+            via: string;
+        };
         /** IntakeSummary */
         IntakeSummary: {
             /**
@@ -2387,6 +2585,15 @@ export interface components {
              */
             scheduled_at: string;
         };
+        /** NewApproval */
+        NewApproval: {
+            /** Approved By */
+            approved_by: string;
+            /** Note */
+            note?: string | null;
+            /** Via */
+            via: string;
+        };
         /** NewBriefValue */
         NewBriefValue: {
             /** Subject */
@@ -2497,6 +2704,17 @@ export interface components {
              * @enum {string}
              */
             kind: "customer_identification" | "sanctions_pep";
+        };
+        /** NewInstruction */
+        NewInstruction: {
+            /** Given By */
+            given_by: string;
+            /** Instruction */
+            instruction: string;
+            /** Property Id */
+            property_id?: string | null;
+            /** Via */
+            via: string;
         };
         /** NewIntake */
         NewIntake: {
@@ -2613,6 +2831,24 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** NextAction */
+        NextAction: {
+            /** Due On */
+            due_on: string | null;
+            /** Due Text */
+            due_text: string | null;
+            /** Owner */
+            owner: string;
+            /** Title */
+            title: string;
+        };
+        /** NextMilestone */
+        NextMilestone: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
         /** OnRecord */
         OnRecord: {
             /** Source */
@@ -2624,6 +2860,11 @@ export interface components {
         OutcomeChoice: {
             /** Outcome */
             outcome: string;
+        };
+        /** OwnerChoice */
+        OwnerChoice: {
+            /** Owner */
+            owner: string;
         };
         /** Period */
         Period: {
@@ -2810,6 +3051,17 @@ export interface components {
             /** Label */
             label: string;
         };
+        /** Properties */
+        Properties: {
+            /** Considering */
+            considering: components["schemas"]["PropertyLine"][];
+            /** Excluded */
+            excluded: components["schemas"]["PropertyLine"][];
+            /** Reviewed Count */
+            reviewed_count: number;
+            /** Shortlisted */
+            shortlisted: components["schemas"]["PropertyLine"][];
+        };
         /** Property */
         Property: {
             /** Address Line */
@@ -2845,6 +3097,17 @@ export interface components {
             state: string | null;
             /** Suburb */
             suburb: string | null;
+        };
+        /** PropertyLine */
+        PropertyLine: {
+            /** Address */
+            address: string;
+            /** Needs Reason */
+            needs_reason: boolean;
+            /** Reason */
+            reason: string | null;
+            /** Status */
+            status: string;
         };
         /** PropertyLookup */
         PropertyLookup: {
@@ -3133,6 +3396,19 @@ export interface components {
             };
             /** Warning */
             warning: string | null;
+        };
+        /** SpecialistCheck */
+        SpecialistCheck: {
+            /** Kind */
+            kind: string;
+            /** Label */
+            label: string;
+            /** Note */
+            note: string | null;
+            /** Status */
+            status: string;
+            /** Updated At */
+            updated_at: string | null;
         };
         /** StageInfo */
         StageInfo: {
@@ -3796,6 +4072,41 @@ export interface operations {
             };
         };
     };
+    approve_brief_api_v1_engagements__engagement_id__brief_approvals_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewApproval"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Approval"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     remove_value_api_v1_engagements__engagement_id__brief_values__value_id__delete: {
         parameters: {
             query?: never;
@@ -4063,6 +4374,37 @@ export interface operations {
             };
         };
     };
+    get_delivery_api_v1_engagements__engagement_id__delivery_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Delivery"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     book_call_api_v1_engagements__engagement_id__discovery_call_book_post: {
         parameters: {
             query?: never;
@@ -4147,6 +4489,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EnquiryView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_instructions_api_v1_engagements__engagement_id__instructions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Instruction"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_instruction_api_v1_engagements__engagement_id__instructions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewInstruction"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Instruction"];
                 };
             };
             /** @description Validation Error */
@@ -4311,6 +4719,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Milestones"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_owner_api_v1_engagements__engagement_id__owner_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnerChoice"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Engagement"];
                 };
             };
             /** @description Validation Error */
@@ -4580,6 +5023,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EngagementRecord"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_specialist_check_api_v1_engagements__engagement_id__specialist_checks__kind__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+                kind: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpecialistCheck"][];
                 };
             };
             /** @description Validation Error */
