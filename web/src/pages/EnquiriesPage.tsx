@@ -17,6 +17,7 @@ export function EnquiriesPage() {
   const [filter, setFilter] = useState("");
   const [form, setForm] = useState({ source: "", brand: "", name: "", email: "", mobile: "", message: "" });
   const [message, setMessage] = useState("");
+  const [fix, setFix] = useState<Record<string, { name: string; email: string; mobile: string; reason: string }>>({});
 
   const load = useCallback(async () => {
     const { data } = await api.GET("/api/v1/enquiries", { params: { query: filter ? { outcome: filter } : {} } });
@@ -41,6 +42,24 @@ export function EnquiriesPage() {
     setMessage(data ? data.reason : "Received.");
   };
 
+  const fixOf = (id: string) => fix[id] ?? { name: "", email: "", mobile: "", reason: "" };
+  const setFixOf = (id: string, patch: Partial<{ name: string; email: string; mobile: string; reason: string }>) => setFix({ ...fix, [id]: { ...fixOf(id), ...patch } });
+  const resolve = async (id: string, dismiss: boolean) => {
+    setMessage("");
+    const f = fixOf(id);
+    const clean = (v: string) => v.trim() || null;
+    const { data, error } = await api.POST("/api/v1/enquiries/{enquiry_id}/resolve", {
+      params: { path: { enquiry_id: id } },
+      body: dismiss ? { dismiss: true, reason: clean(f.reason) } : { dismiss: false, name: clean(f.name), email: clean(f.email), mobile: clean(f.mobile) },
+    });
+    if (error) {
+      const d = (error as { detail?: unknown }).detail;
+      return setMessage(typeof d === "string" ? d : "That could not be saved.");
+    }
+    await load();
+    setMessage(dismiss ? "Dismissed." : data ? data.reason : "Completed.");
+  };
+
   return (
     <>
       <h1>Enquiries</h1>
@@ -57,7 +76,7 @@ export function EnquiriesPage() {
           <input value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Message (optional)" aria-label="Message" />
           <button className="button primary" disabled={!form.source.trim()} onClick={() => void send()}>Log enquiry</button>
         </div>
-        {message && <p role="status" className="muted">{message}</p>}
+        {message && <p role="status" className={message.toLowerCase().includes("missing") || message.toLowerCase().includes("say why") || message.toLowerCase().includes("give the") ? "error" : "muted"}>{message}</p>}
       </section>
 
       <section className="panel">
@@ -73,7 +92,7 @@ export function EnquiriesPage() {
         <ul className="plain">
           {items.map((e) => (
             <li key={e.id} className="milestone">
-              <strong>{e.name ?? "No name given"}</strong> <span className={e.outcome === "needs_review" ? "pill warn" : "pill plain"}>{OUTCOME_LABEL[e.outcome] ?? e.outcome}</span>
+              <strong>{e.name ?? "No name given"}</strong> <span className={e.outcome === "needs_review" && !e.resolved_at ? "pill warn" : "pill plain"}>{e.resolved_at ? "Resolved" : OUTCOME_LABEL[e.outcome] ?? e.outcome}</span>
               <p className="muted small">
                 {when(e.received_at)} · {e.source}
                 {e.brand ? ` · ${e.brand}` : ""}
@@ -82,6 +101,17 @@ export function EnquiriesPage() {
                 {e.engagement_id && <> · <Link to={`/engagements/${e.engagement_id}`}>Open engagement</Link></>}
               </p>
               <p className="muted small">{e.reason}</p>
+              {e.resolution && <p className="muted small">{e.resolution}</p>}
+              {e.outcome === "needs_review" && !e.resolved_at && (
+                <div className="edit">
+                  <input value={fixOf(e.id).name} onChange={(ev) => setFixOf(e.id, { name: ev.target.value })} placeholder="Name" aria-label={`Name for ${e.name ?? "enquiry"} ${e.id.slice(0, 4)}`} />
+                  <input value={fixOf(e.id).email} onChange={(ev) => setFixOf(e.id, { email: ev.target.value })} placeholder="Email" aria-label={`Email for ${e.name ?? "enquiry"} ${e.id.slice(0, 4)}`} />
+                  <input value={fixOf(e.id).mobile} onChange={(ev) => setFixOf(e.id, { mobile: ev.target.value })} placeholder="Mobile" aria-label={`Mobile for ${e.name ?? "enquiry"} ${e.id.slice(0, 4)}`} />
+                  <button className="button" onClick={() => void resolve(e.id, false)} aria-label={`Complete ${e.name ?? "enquiry"} ${e.id.slice(0, 4)}`}>Complete</button>
+                  <input value={fixOf(e.id).reason} onChange={(ev) => setFixOf(e.id, { reason: ev.target.value })} placeholder="Reason to dismiss" aria-label={`Dismiss reason for ${e.name ?? "enquiry"} ${e.id.slice(0, 4)}`} />
+                  <button className="button" onClick={() => void resolve(e.id, true)} aria-label={`Dismiss ${e.name ?? "enquiry"} ${e.id.slice(0, 4)}`}>Dismiss</button>
+                </div>
+              )}
             </li>
           ))}
           {items.length === 0 && <li className="muted">No enquiries.</li>}

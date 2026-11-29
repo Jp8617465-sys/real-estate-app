@@ -65,7 +65,7 @@ export function IntakePage() {
   return (
     <>
       <div className="eyebrow">
-        <Link to="/">Engagements</Link> / <Link to={`/engagements/${intake.engagement_id}`}>Engagement</Link> / Discovery call
+        <Link to="/engagements">Engagements</Link> / <Link to={`/engagements/${intake.engagement_id}`}>Engagement</Link> / Discovery call
       </div>
       <div className="heading">
         <h1>{intake.source.filename}</h1>

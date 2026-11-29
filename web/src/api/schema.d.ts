@@ -940,6 +940,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/enquiries/{enquiry_id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolve Enquiry
+         * @description Complete an enquiry that was held for review (a new enquiry is recorded with the missing details), or dismiss it.
+         */
+        post: operations["resolve_enquiry_api_v1_enquiries__enquiry_id__resolve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/feedback": {
         parameters: {
             query?: never;
@@ -1583,6 +1603,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Today */
+        get: operations["get_today_api_v1_today_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1929,7 +1966,7 @@ export interface components {
             paused: components["schemas"]["PausedLine"][];
             /** Stale */
             stale: components["schemas"]["StaleLine"][];
-            thresholds: components["schemas"]["Thresholds"];
+            thresholds: components["schemas"]["buyers_desk__capacity__Thresholds"];
         };
         /** ChangeLogEntry */
         ChangeLogEntry: {
@@ -1992,6 +2029,28 @@ export interface components {
             mobile: string | null;
             /** Name */
             name: string;
+        };
+        /** ComingUp */
+        ComingUp: {
+            /**
+             * Appointment Id
+             * Format: uuid
+             */
+            appointment_id: string;
+            /**
+             * Engagement Id
+             * Format: uuid
+             */
+            engagement_id: string;
+            /** Host */
+            host: string;
+            /** Household Name */
+            household_name: string;
+            /**
+             * Scheduled At
+             * Format: date-time
+             */
+            scheduled_at: string;
         };
         /** CommunicationView */
         CommunicationView: {
@@ -2416,6 +2475,10 @@ export interface components {
              * Format: date-time
              */
             received_at: string;
+            /** Resolution */
+            resolution?: string | null;
+            /** Resolved At */
+            resolved_at?: string | null;
             /** Source */
             source: string;
         };
@@ -2540,6 +2603,19 @@ export interface components {
             source: string;
             /** Synthetic */
             synthetic: boolean;
+        };
+        /** Group */
+        Group: {
+            /** Count */
+            count: number;
+            /** Informational */
+            informational: boolean;
+            /** Items */
+            items: components["schemas"]["Item"][];
+            /** Key */
+            key: string;
+            /** Title */
+            title: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -2741,6 +2817,26 @@ export interface components {
             port: string;
             /** Synthetic */
             synthetic: boolean;
+        };
+        /** Item */
+        Item: {
+            /** Detail */
+            detail: string;
+            /** Due On */
+            due_on?: string | null;
+            /** Engagement Id */
+            engagement_id: string | null;
+            /** Household Name */
+            household_name: string | null;
+            /** Kind */
+            kind: string;
+            /**
+             * Overdue
+             * @default false
+             */
+            overdue: boolean;
+            /** Title */
+            title: string;
         };
         /** ItemUpdate */
         ItemUpdate: {
@@ -3728,6 +3824,22 @@ export interface components {
              */
             scheduled_at: string;
         };
+        /** Resolve */
+        Resolve: {
+            /**
+             * Dismiss
+             * @default false
+             */
+            dismiss: boolean;
+            /** Email */
+            email?: string | null;
+            /** Mobile */
+            mobile?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Reason */
+            reason?: string | null;
+        };
         /** Reversal */
         Reversal: {
             /** Reason */
@@ -3984,13 +4096,6 @@ export interface components {
             /** Label */
             label: string;
         };
-        /** Thresholds */
-        Thresholds: {
-            /** Max Active */
-            max_active: number | null;
-            /** Stale Days */
-            stale_days: number | null;
-        };
         /** TimelineEvent */
         TimelineEvent: {
             /**
@@ -4004,6 +4109,23 @@ export interface components {
             source: string;
             /** Title */
             title: string;
+        };
+        /** Today */
+        Today: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Coming Up */
+            coming_up: components["schemas"]["ComingUp"][];
+            /** Groups */
+            groups: components["schemas"]["Group"][];
+            /** Message */
+            message: string;
+            thresholds: components["schemas"]["buyers_desk__today__Thresholds"];
+            /** Total */
+            total: number;
         };
         /** Total */
         Total: {
@@ -4039,6 +4161,20 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** Thresholds */
+        buyers_desk__capacity__Thresholds: {
+            /** Max Active */
+            max_active: number | null;
+            /** Stale Days */
+            stale_days: number | null;
+        };
+        /** Thresholds */
+        buyers_desk__today__Thresholds: {
+            /** Stale Days */
+            stale_days: number | null;
+            /** Stalled Days */
+            stalled_days: number;
         };
     };
     responses: never;
@@ -6163,6 +6299,41 @@ export interface operations {
             };
         };
     };
+    resolve_enquiry_api_v1_enquiries__enquiry_id__resolve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                enquiry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Resolve"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnquiryView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_feedback_api_v1_feedback_get: {
         parameters: {
             query?: {
@@ -7684,6 +7855,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TaskView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_today_api_v1_today_get: {
+        parameters: {
+            query?: {
+                stale_days?: number | null;
+                stalled_days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Today"];
                 };
             };
             /** @description Validation Error */

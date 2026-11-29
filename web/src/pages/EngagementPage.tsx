@@ -132,7 +132,7 @@ export function EngagementPage() {
   return (
     <>
       <div className="eyebrow">
-        <Link to="/">Engagements</Link> / Buying
+        <Link to="/engagements">Engagements</Link> / Buying
       </div>
       <div className="heading">
         <h1>{engagement.household_name}</h1>

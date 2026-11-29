@@ -154,3 +154,4 @@ input.narrow { max-width: 130px; min-width: 100px; flex: 0 0 auto; }
 .edit input[type="checkbox"] { flex: none; min-width: 0; width: auto; }
 .bar { background: var(--wash); border-radius: 4px; height: 8px; margin-top: 4px; }
 .bar > div { background: var(--accent); height: 8px; border-radius: 4px; }
+.navgroup { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin: 14px 0 4px 12px; }

@@ -936,7 +936,7 @@
             "type": "array"
           },
           "thresholds": {
-            "$ref": "#/components/schemas/Thresholds"
+            "$ref": "#/components/schemas/buyers_desk__capacity__Thresholds"
           }
         },
         "required": [
@@ -1103,6 +1103,42 @@
           "mobile"
         ],
         "title": "Client",
+        "type": "object"
+      },
+      "ComingUp": {
+        "properties": {
+          "appointment_id": {
+            "format": "uuid",
+            "title": "Appointment Id",
+            "type": "string"
+          },
+          "engagement_id": {
+            "format": "uuid",
+            "title": "Engagement Id",
+            "type": "string"
+          },
+          "host": {
+            "title": "Host",
+            "type": "string"
+          },
+          "household_name": {
+            "title": "Household Name",
+            "type": "string"
+          },
+          "scheduled_at": {
+            "format": "date-time",
+            "title": "Scheduled At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "appointment_id",
+          "engagement_id",
+          "household_name",
+          "host",
+          "scheduled_at"
+        ],
+        "title": "ComingUp",
         "type": "object"
       },
       "CommunicationView": {
@@ -2401,6 +2437,29 @@
             "title": "Received At",
             "type": "string"
           },
+          "resolution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
           "source": {
             "title": "Source",
             "type": "string"
@@ -2760,6 +2819,42 @@
           "synthetic"
         ],
         "title": "GeoResult",
+        "type": "object"
+      },
+      "Group": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "informational": {
+            "title": "Informational",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "informational",
+          "count",
+          "items"
+        ],
+        "title": "Group",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -3285,6 +3380,71 @@
           "description"
         ],
         "title": "IntegrationInfo",
+        "type": "object"
+      },
+      "Item": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "due_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due On"
+          },
+          "engagement_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Engagement Id"
+          },
+          "household_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household Name"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "overdue": {
+            "default": false,
+            "title": "Overdue",
+            "type": "boolean"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "engagement_id",
+          "household_name",
+          "title",
+          "detail"
+        ],
+        "title": "Item",
         "type": "object"
       },
       "ItemUpdate": {
@@ -6516,6 +6676,61 @@
         "title": "Reschedule",
         "type": "object"
       },
+      "Resolve": {
+        "properties": {
+          "dismiss": {
+            "default": false,
+            "title": "Dismiss",
+            "type": "boolean"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "mobile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mobile"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "title": "Resolve",
+        "type": "object"
+      },
       "Reversal": {
         "properties": {
           "reason": {
@@ -7269,38 +7484,6 @@
         "title": "TemplateView",
         "type": "object"
       },
-      "Thresholds": {
-        "properties": {
-          "max_active": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Max Active"
-          },
-          "stale_days": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Stale Days"
-          }
-        },
-        "required": [
-          "max_active",
-          "stale_days"
-        ],
-        "title": "Thresholds",
-        "type": "object"
-      },
       "TimelineEvent": {
         "properties": {
           "at": {
@@ -7328,6 +7511,50 @@
           "source"
         ],
         "title": "TimelineEvent",
+        "type": "object"
+      },
+      "Today": {
+        "properties": {
+          "as_of": {
+            "format": "date",
+            "title": "As Of",
+            "type": "string"
+          },
+          "coming_up": {
+            "items": {
+              "$ref": "#/components/schemas/ComingUp"
+            },
+            "title": "Coming Up",
+            "type": "array"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/Group"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "thresholds": {
+            "$ref": "#/components/schemas/buyers_desk__today__Thresholds"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "as_of",
+          "total",
+          "message",
+          "thresholds",
+          "groups",
+          "coming_up"
+        ],
+        "title": "Today",
         "type": "object"
       },
       "Total": {
@@ -7424,6 +7651,63 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "buyers_desk__capacity__Thresholds": {
+        "properties": {
+          "max_active": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Active"
+          },
+          "stale_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stale Days"
+          }
+        },
+        "required": [
+          "max_active",
+          "stale_days"
+        ],
+        "title": "Thresholds",
+        "type": "object"
+      },
+      "buyers_desk__today__Thresholds": {
+        "properties": {
+          "stale_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stale Days"
+          },
+          "stalled_days": {
+            "title": "Stalled Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "stale_days",
+          "stalled_days"
+        ],
+        "title": "Thresholds",
         "type": "object"
       }
     },
@@ -10667,6 +10951,60 @@
         ]
       }
     },
+    "/api/v1/enquiries/{enquiry_id}/resolve": {
+      "post": {
+        "description": "Complete an enquiry that was held for review (a new enquiry is recorded with the missing details), or dismiss it.",
+        "operationId": "resolve_enquiry_api_v1_enquiries__enquiry_id__resolve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "enquiry_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Enquiry Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Resolve"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnquiryView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolve Enquiry",
+        "tags": [
+          "enquiries"
+        ]
+      }
+    },
     "/api/v1/feedback": {
       "get": {
         "operationId": "list_feedback_api_v1_feedback_get",
@@ -13127,6 +13465,69 @@
         "summary": "Reopen Task",
         "tags": [
           "tasks"
+        ]
+      }
+    },
+    "/api/v1/today": {
+      "get": {
+        "operationId": "get_today_api_v1_today_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "stale_days",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 365,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Stale Days"
+            }
+          },
+          {
+            "in": "query",
+            "name": "stalled_days",
+            "required": false,
+            "schema": {
+              "default": 14,
+              "maximum": 365,
+              "minimum": 0,
+              "title": "Stalled Days",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Today"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Today",
+        "tags": [
+          "today"
         ]
       }
     }
