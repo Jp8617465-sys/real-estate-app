@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import create_engine
 
-from buyers_desk import activity, agency_config, appointments, brands, capacity, contract, credits, delivery, enquiries, feedback, funnel, integrations_api, brief, engagements, intakes, milestones, people, pipeline, professionals, properties, readiness, today
+from buyers_desk import activity, agency_config, appointments, brands, capacity, contract, credits, delivery, enquiries, feedback, funnel, integrations_api, brief, engagements, export_api, intakes, milestones, people, pipeline, professionals, properties, readiness, today
 from buyers_desk.integrations.registry import Integrations
 from buyers_desk.intake.claude import ClaudeExtractor
 from buyers_desk.intake.extraction import Extractor, ScriptedExtractor
@@ -56,6 +56,7 @@ def create_app(settings: Settings | None = None, extractor: Extractor | None = N
     app.include_router(capacity.router)
     app.include_router(brands.router)
     app.include_router(today.router)
+    app.include_router(export_api.router)
     if (BUILT_WEB_APP / "index.html").is_file():
         _serve_web_app(app)
     return app

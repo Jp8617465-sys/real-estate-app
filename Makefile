@@ -1,4 +1,4 @@
-.PHONY: setup run check check-factory generate-client prototype score-keys reset seed demo
+.PHONY: setup run check check-factory generate-client prototype score-keys reset seed demo backup restore
 
 PG_BIN := $(shell brew --prefix postgresql@17 2>/dev/null)/bin
 export PATH := $(PG_BIN):$(PATH)
@@ -57,3 +57,11 @@ reset:
 # Load synthetic data into a running, empty app (refuses if it already has people).
 seed:
 	cd api && uv run python -m buyers_desk.seed
+
+# Write this agency's records to a JSON file (default buyers-desk-export.json). Keep it where you keep backups.
+backup:
+	cd api && uv run python -m buyers_desk.backup export ../$(or $(FILE),buyers-desk-export.json)
+
+# Put an export back into an EMPTY workspace: `make reset` first, then `make restore FILE=...`.
+restore:
+	cd api && uv run python -m buyers_desk.backup restore ../$(or $(FILE),buyers-desk-export.json)
