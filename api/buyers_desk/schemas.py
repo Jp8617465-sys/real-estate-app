@@ -41,6 +41,7 @@ class EngagementSummary(BaseModel):
     created_at: datetime
     stage_changed_at: datetime
     closed_reason: str | None
+    owner: str | None = None
 
 
 class Engagement(EngagementSummary):

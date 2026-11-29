@@ -103,7 +103,7 @@ def get_engagement(engagement_id: UUID, conn: Conn) -> Engagement:
 def _read(conn: Connection, engagement_id: UUID) -> Engagement:
     row = conn.execute(
         text(
-            "SELECT e.id, e.service_line, e.stage, e.created_at, e.stage_changed_at, e.closed_reason, h.name AS household_name, "
+            "SELECT e.id, e.service_line, e.stage, e.created_at, e.stage_changed_at, e.closed_reason, e.owner, h.name AS household_name, "
             "b.budget_aud FROM engagements e "
             "JOIN households h ON h.id = e.household_id "
             "LEFT JOIN buyer_briefs b ON b.engagement_id = e.id WHERE e.id = :id"
