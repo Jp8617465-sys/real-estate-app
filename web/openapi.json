@@ -807,6 +807,136 @@
         "title": "ConflictView",
         "type": "object"
       },
+      "CreditEntry": {
+        "properties": {
+          "appointment_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appointment Id"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by": {
+            "title": "Created By",
+            "type": "string"
+          },
+          "credited_to": {
+            "title": "Credited To",
+            "type": "string"
+          },
+          "engagement_id": {
+            "format": "uuid",
+            "title": "Engagement Id",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_reversal": {
+            "title": "Is Reversal",
+            "type": "boolean"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "reversed": {
+            "title": "Reversed",
+            "type": "boolean"
+          },
+          "reverses": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reverses"
+          }
+        },
+        "required": [
+          "id",
+          "engagement_id",
+          "appointment_id",
+          "kind",
+          "credited_to",
+          "reverses",
+          "reason",
+          "created_at",
+          "created_by",
+          "is_reversal",
+          "reversed"
+        ],
+        "title": "CreditEntry",
+        "type": "object"
+      },
+      "CreditReport": {
+        "properties": {
+          "definition": {
+            "title": "Definition",
+            "type": "string"
+          },
+          "eligible_held": {
+            "items": {
+              "$ref": "#/components/schemas/EligibleHeld"
+            },
+            "title": "Eligible Held",
+            "type": "array"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/CreditEntry"
+            },
+            "title": "Entries",
+            "type": "array"
+          },
+          "period": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "totals": {
+            "items": {
+              "$ref": "#/components/schemas/Total"
+            },
+            "title": "Totals",
+            "type": "array"
+          }
+        },
+        "required": [
+          "period",
+          "definition",
+          "entries",
+          "eligible_held",
+          "totals"
+        ],
+        "title": "CreditReport",
+        "type": "object"
+      },
       "CrmPayload": {
         "properties": {
           "id": {
@@ -1093,6 +1223,54 @@
           "quotes"
         ],
         "title": "EarlierValue",
+        "type": "object"
+      },
+      "EligibleHeld": {
+        "properties": {
+          "appointment_id": {
+            "format": "uuid",
+            "title": "Appointment Id",
+            "type": "string"
+          },
+          "credited_to": {
+            "title": "Credited To",
+            "type": "string"
+          },
+          "engagement_id": {
+            "format": "uuid",
+            "title": "Engagement Id",
+            "type": "string"
+          },
+          "entry_id": {
+            "format": "uuid",
+            "title": "Entry Id",
+            "type": "string"
+          },
+          "household_name": {
+            "title": "Household Name",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "scheduled_at": {
+            "format": "date-time",
+            "title": "Scheduled At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entry_id",
+          "appointment_id",
+          "engagement_id",
+          "household_name",
+          "credited_to",
+          "scheduled_at",
+          "recorded_at"
+        ],
+        "title": "EligibleHeld",
         "type": "object"
       },
       "EndMembership": {
@@ -2823,6 +3001,36 @@
         "title": "NewCommunication",
         "type": "object"
       },
+      "NewCredit": {
+        "properties": {
+          "appointment_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Appointment Id"
+          },
+          "credited_to": {
+            "title": "Credited To",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "credited_to"
+        ],
+        "title": "NewCredit",
+        "type": "object"
+      },
       "NewEnquiry": {
         "properties": {
           "brand": {
@@ -3407,6 +3615,26 @@
           "outcome"
         ],
         "title": "OutcomeChoice",
+        "type": "object"
+      },
+      "Period": {
+        "properties": {
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "start": {
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "Period",
         "type": "object"
       },
       "PersonDetail": {
@@ -4867,6 +5095,19 @@
         "title": "Reschedule",
         "type": "object"
       },
+      "Reversal": {
+        "properties": {
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "Reversal",
+        "type": "object"
+      },
       "Section": {
         "properties": {
           "key": {
@@ -5445,6 +5686,34 @@
         "title": "TimelineEvent",
         "type": "object"
       },
+      "Total": {
+        "properties": {
+          "booked": {
+            "title": "Booked",
+            "type": "integer"
+          },
+          "credited_to": {
+            "title": "Credited To",
+            "type": "string"
+          },
+          "held": {
+            "title": "Held",
+            "type": "integer"
+          },
+          "qualified": {
+            "title": "Qualified",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "credited_to",
+          "qualified",
+          "booked",
+          "held"
+        ],
+        "title": "Total",
+        "type": "object"
+      },
       "Turn": {
         "properties": {
           "n": {
@@ -5780,6 +6049,126 @@
         "summary": "Reschedule",
         "tags": [
           "appointments"
+        ]
+      }
+    },
+    "/api/v1/credits": {
+      "get": {
+        "operationId": "report_api_v1_credits_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Report",
+        "tags": [
+          "credit"
+        ]
+      }
+    },
+    "/api/v1/credits/{credit_id}/reverse": {
+      "post": {
+        "operationId": "reverse_api_v1_credits__credit_id__reverse_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "credit_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Credit Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reversal"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditEntry"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reverse",
+        "tags": [
+          "credit"
         ]
       }
     },
@@ -6433,6 +6822,104 @@
         "summary": "Log Communication",
         "tags": [
           "integrations"
+        ]
+      }
+    },
+    "/api/v1/engagements/{engagement_id}/credits": {
+      "get": {
+        "operationId": "engagement_credits_api_v1_engagements__engagement_id__credits_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CreditEntry"
+                  },
+                  "title": "Response Engagement Credits Api V1 Engagements  Engagement Id  Credits Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Engagement Credits",
+        "tags": [
+          "credit"
+        ]
+      },
+      "post": {
+        "operationId": "add_credit_api_v1_engagements__engagement_id__credits_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "engagement_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Engagement Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewCredit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditEntry"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Credit",
+        "tags": [
+          "credit"
         ]
       }
     },

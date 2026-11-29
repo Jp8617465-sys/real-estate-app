@@ -14,6 +14,7 @@ from pydantic import BaseModel, field_validator
 from sqlalchemy import text
 from sqlalchemy.engine import Connection
 
+from buyers_desk import credits
 from buyers_desk.agency_config import OUTCOME_LABEL, load
 from buyers_desk.engagements import LOCAL_AGENT, Conn, _read
 from buyers_desk.schemas import ChangeLogEntry
@@ -133,6 +134,7 @@ def book(engagement_id: UUID, body: NewAppointment, request: Request, conn: Conn
         {"a": agency, "e": engagement_id, "k": body.kind, "b": body.booked_by, "h": body.host, "at": (body.attendee or "").strip() or None, "t": body.scheduled_at},
     ).mappings().one()
     _log(conn, agency, "appointment", row["id"], "booked", {"booked_by": body.booked_by, "host": body.host, "scheduled_at": _utc(body.scheduled_at).isoformat()}, None)
+    credits.record_booked(conn, agency, engagement_id, row["id"], body.booked_by)
     return _view(row)
 
 
@@ -161,6 +163,10 @@ def set_outcome(appointment_id: UUID, body: OutcomeChoice, request: Request, con
         {"o": body.outcome, "by": LOCAL_AGENT, "id": appointment_id},
     )
     _log(conn, agency, "appointment", appointment_id, "outcome", body.outcome, row["outcome"])
+    if body.outcome == "held":
+        credits.record_held(conn, agency, row["engagement_id"], appointment_id, row["booked_by"])
+    elif row["outcome"] == "held":
+        credits.reverse_held(conn, agency, row["engagement_id"], appointment_id, f"Appointment outcome changed from held to {body.outcome.replace('_', ' ')}")
     handed_off_to: str | None = None
     if body.outcome == "held" and "setter" in profile_roles and "closer" in profile_roles:
         owner = conn.execute(text("SELECT owner FROM engagements WHERE id = :e"), {"e": row["engagement_id"]}).scalar_one()

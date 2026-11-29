@@ -107,6 +107,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Report */
+        get: operations["report_api_v1_credits_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/credits/{credit_id}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reverse */
+        post: operations["reverse_api_v1_credits__credit_id__reverse_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/engagements": {
         parameters: {
             query?: never;
@@ -277,6 +311,24 @@ export interface paths {
         put?: never;
         /** Log Communication */
         post: operations["log_communication_api_v1_engagements__engagement_id__communications_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Engagement Credits */
+        get: operations["engagement_credits_api_v1_engagements__engagement_id__credits_get"];
+        put?: never;
+        /** Add Credit */
+        post: operations["add_credit_api_v1_engagements__engagement_id__credits_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1557,6 +1609,52 @@ export interface components {
             /** Views */
             views?: components["schemas"]["DisagreementView"][] | null;
         };
+        /** CreditEntry */
+        CreditEntry: {
+            /** Appointment Id */
+            appointment_id: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by: string;
+            /** Credited To */
+            credited_to: string;
+            /**
+             * Engagement Id
+             * Format: uuid
+             */
+            engagement_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Reversal */
+            is_reversal: boolean;
+            /** Kind */
+            kind: string;
+            /** Reason */
+            reason: string | null;
+            /** Reversed */
+            reversed: boolean;
+            /** Reverses */
+            reverses: string | null;
+        };
+        /** CreditReport */
+        CreditReport: {
+            /** Definition */
+            definition: string;
+            /** Eligible Held */
+            eligible_held: components["schemas"]["EligibleHeld"][];
+            /** Entries */
+            entries: components["schemas"]["CreditEntry"][];
+            period: components["schemas"]["Period"];
+            /** Totals */
+            totals: components["schemas"]["Total"][];
+        };
         /** CrmPayload */
         CrmPayload: {
             /** Id */
@@ -1636,6 +1734,38 @@ export interface components {
             quotes: components["schemas"]["QuoteView"][];
             /** Value */
             value: string;
+        };
+        /** EligibleHeld */
+        EligibleHeld: {
+            /**
+             * Appointment Id
+             * Format: uuid
+             */
+            appointment_id: string;
+            /** Credited To */
+            credited_to: string;
+            /**
+             * Engagement Id
+             * Format: uuid
+             */
+            engagement_id: string;
+            /**
+             * Entry Id
+             * Format: uuid
+             */
+            entry_id: string;
+            /** Household Name */
+            household_name: string;
+            /**
+             * Recorded At
+             * Format: date-time
+             */
+            recorded_at: string;
+            /**
+             * Scheduled At
+             * Format: date-time
+             */
+            scheduled_at: string;
         };
         /** EndMembership */
         EndMembership: {
@@ -2243,6 +2373,15 @@ export interface components {
             /** Subject */
             subject: string;
         };
+        /** NewCredit */
+        NewCredit: {
+            /** Appointment Id */
+            appointment_id?: string | null;
+            /** Credited To */
+            credited_to: string;
+            /** Kind */
+            kind: string;
+        };
         /** NewEnquiry */
         NewEnquiry: {
             /** Brand */
@@ -2418,6 +2557,19 @@ export interface components {
         OutcomeChoice: {
             /** Outcome */
             outcome: string;
+        };
+        /** Period */
+        Period: {
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
         };
         /** PersonDetail */
         PersonDetail: {
@@ -2834,6 +2986,11 @@ export interface components {
              */
             scheduled_at: string;
         };
+        /** Reversal */
+        Reversal: {
+            /** Reason */
+            reason: string;
+        };
         /** Section */
         Section: {
             /** Key */
@@ -3027,6 +3184,17 @@ export interface components {
             source: string;
             /** Title */
             title: string;
+        };
+        /** Total */
+        Total: {
+            /** Booked */
+            booked: number;
+            /** Credited To */
+            credited_to: string;
+            /** Held */
+            held: number;
+            /** Qualified */
+            qualified: number;
         };
         /** Turn */
         Turn: {
@@ -3246,6 +3414,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Appointment"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    report_api_v1_credits_get: {
+        parameters: {
+            query?: {
+                from?: string | null;
+                to?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reverse_api_v1_credits__credit_id__reverse_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                credit_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Reversal"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditEntry"];
                 };
             };
             /** @description Validation Error */
@@ -3671,6 +3906,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CommunicationView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    engagement_credits_api_v1_engagements__engagement_id__credits_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditEntry"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_credit_api_v1_engagements__engagement_id__credits_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewCredit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditEntry"];
                 };
             };
             /** @description Validation Error */
