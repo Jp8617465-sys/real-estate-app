@@ -317,6 +317,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/engagements/{engagement_id}/enquiries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Engagement Enquiries */
+        get: operations["engagement_enquiries_api_v1_engagements__engagement_id__enquiries_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/engagements/{engagement_id}/intakes": {
         parameters: {
             query?: never;
@@ -555,6 +572,58 @@ export interface paths {
         get: operations["timeline_api_v1_engagements__engagement_id__timeline_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/enquiries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Enquiries */
+        get: operations["list_enquiries_api_v1_enquiries_get"];
+        put?: never;
+        /** Receive Enquiry */
+        post: operations["receive_enquiry_api_v1_enquiries_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/enquiries/feeds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Feeds */
+        get: operations["feeds_api_v1_enquiries_feeds_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/enquiries/from-crm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Receive Crm Enquiry */
+        post: operations["receive_crm_enquiry_api_v1_enquiries_from_crm_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1488,6 +1557,31 @@ export interface components {
             /** Views */
             views?: components["schemas"]["DisagreementView"][] | null;
         };
+        /** CrmPayload */
+        CrmPayload: {
+            /** Id */
+            id?: string | null;
+            properties: components["schemas"]["CrmProperties"];
+        };
+        /** CrmProperties */
+        CrmProperties: {
+            /** Brand */
+            brand?: string | null;
+            /** Email */
+            email?: string | null;
+            /** Firstname */
+            firstname?: string | null;
+            /** Lastname */
+            lastname?: string | null;
+            /** Message */
+            message?: string | null;
+            /** Mobilephone */
+            mobilephone?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Source */
+            source?: string | null;
+        };
         /** Decision */
         Decision: {
             /** Id */
@@ -1669,6 +1763,48 @@ export interface components {
              */
             stage_changed_at: string;
         };
+        /** EnquiryView */
+        EnquiryView: {
+            /** Brand */
+            brand: string | null;
+            /** Budget Aud */
+            budget_aud: number | null;
+            /**
+             * Duplicate Delivery
+             * @default false
+             */
+            duplicate_delivery: boolean;
+            /** Email */
+            email: string | null;
+            /** Engagement Id */
+            engagement_id: string | null;
+            /** External Id */
+            external_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Message */
+            message: string | null;
+            /** Mobile */
+            mobile: string | null;
+            /** Name */
+            name: string | null;
+            /** Outcome */
+            outcome: string;
+            /** Person Id */
+            person_id: string | null;
+            /** Reason */
+            reason: string;
+            /**
+             * Received At
+             * Format: date-time
+             */
+            received_at: string;
+            /** Source */
+            source: string;
+        };
         /** EnrichResult */
         EnrichResult: {
             /** Filled */
@@ -1694,6 +1830,15 @@ export interface components {
             stale: boolean;
             /** Value */
             value: unknown;
+        };
+        /** Feed */
+        Feed: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Live */
+            live: boolean;
         };
         /** FeedbackView */
         FeedbackView: {
@@ -2097,6 +2242,25 @@ export interface components {
             direction: "in" | "out";
             /** Subject */
             subject: string;
+        };
+        /** NewEnquiry */
+        NewEnquiry: {
+            /** Brand */
+            brand?: string | null;
+            /** Budget Aud */
+            budget_aud?: number | null;
+            /** Email */
+            email?: string | null;
+            /** External Id */
+            external_id?: string | null;
+            /** Message */
+            message?: string | null;
+            /** Mobile */
+            mobile?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Source */
+            source: string;
         };
         /** NewFeedback */
         NewFeedback: {
@@ -3586,6 +3750,37 @@ export interface operations {
             };
         };
     };
+    engagement_enquiries_api_v1_engagements__engagement_id__enquiries_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnquiryView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_intakes_api_v1_engagements__engagement_id__intakes_get: {
         parameters: {
             query?: never;
@@ -4134,6 +4329,125 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TimelineEvent"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_enquiries_api_v1_enquiries_get: {
+        parameters: {
+            query?: {
+                outcome?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnquiryView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    receive_enquiry_api_v1_enquiries_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewEnquiry"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnquiryView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    feeds_api_v1_enquiries_feeds_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Feed"][];
+                };
+            };
+        };
+    };
+    receive_crm_enquiry_api_v1_enquiries_from_crm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CrmPayload"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnquiryView"];
                 };
             };
             /** @description Validation Error */
