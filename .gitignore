@@ -13,3 +13,6 @@ api/.pytest_cache/
 web/dist/
 web/*.tsbuildinfo
 .spend-ledger.json
+
+# Exports hold an agency's records: never commit them.
+buyers-desk-export*.json

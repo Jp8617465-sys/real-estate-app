@@ -11005,6 +11005,26 @@
         ]
       }
     },
+    "/api/v1/export": {
+      "get": {
+        "description": "Every record the agency holds, as one JSON document. Taking an export changes nothing.",
+        "operationId": "export_api_v1_export_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Export",
+        "tags": [
+          "export"
+        ]
+      }
+    },
     "/api/v1/feedback": {
       "get": {
         "operationId": "list_feedback_api_v1_feedback_get",
