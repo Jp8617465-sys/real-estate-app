@@ -21,6 +21,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/agency/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Config */
+        get: operations["get_config_api_v1_agency_config_get"];
+        /** Edit Config */
+        put: operations["edit_config_api_v1_agency_config_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agency/config/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Config Changes */
+        get: operations["config_changes_api_v1_agency_config_changes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/agency/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Choose Profile */
+        put: operations["choose_profile_api_v1_agency_profile_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/engagements": {
         parameters: {
             query?: never;
@@ -1078,6 +1130,25 @@ export interface components {
              */
             person_id: string;
         };
+        /** AgencyConfig */
+        AgencyConfig: {
+            /** Appointment Outcomes */
+            appointment_outcomes: components["schemas"]["Named"][];
+            /** Available Outcomes */
+            available_outcomes: components["schemas"]["Named"][];
+            /** Available Roles */
+            available_roles: components["schemas"]["Named"][];
+            /** Customised */
+            customised: boolean;
+            /** Profile */
+            profile: string;
+            /** Profiles */
+            profiles: components["schemas"]["ProfileInfo"][];
+            /** Roles */
+            roles: components["schemas"]["Named"][];
+            /** Stages */
+            stages: components["schemas"]["StageView"][];
+        };
         /** AttachProperty */
         AttachProperty: {
             /**
@@ -1289,6 +1360,15 @@ export interface components {
             occurred_at: string;
             /** Subject */
             subject: string;
+        };
+        /** ConfigEdit */
+        ConfigEdit: {
+            /** Appointment Outcomes */
+            appointment_outcomes: string[];
+            /** Roles */
+            roles: string[];
+            /** Stages */
+            stages: components["schemas"]["StageSetting"][];
         };
         /** ConflictView */
         ConflictView: {
@@ -1825,6 +1905,13 @@ export interface components {
             /** Milestones */
             milestones: components["schemas"]["MilestoneView"][];
         };
+        /** Named */
+        Named: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
         /** NewBriefValue */
         NewBriefValue: {
             /** Subject */
@@ -2188,6 +2275,20 @@ export interface components {
             /** Role */
             role: string;
         };
+        /** ProfileChoice */
+        ProfileChoice: {
+            /** Profile */
+            profile: string;
+        };
+        /** ProfileInfo */
+        ProfileInfo: {
+            /** Description */
+            description: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
         /** Property */
         Property: {
             /** Address Line */
@@ -2515,6 +2616,26 @@ export interface components {
             /** Stage */
             stage: string;
         };
+        /** StageSetting */
+        StageSetting: {
+            /** Enabled */
+            enabled: boolean;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
+        /** StageView */
+        StageView: {
+            /** Enabled */
+            enabled: boolean;
+            /** Group */
+            group: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
         /** Summary */
         Summary: {
             /** Ask */
@@ -2648,6 +2769,112 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    get_config_api_v1_agency_config_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgencyConfig"];
+                };
+            };
+        };
+    };
+    edit_config_api_v1_agency_config_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfigEdit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgencyConfig"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    config_changes_api_v1_agency_config_changes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChangeLogEntry"][];
+                };
+            };
+        };
+    };
+    choose_profile_api_v1_agency_profile_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfileChoice"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgencyConfig"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
