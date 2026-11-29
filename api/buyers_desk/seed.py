@@ -168,6 +168,38 @@ def seed(client: Any) -> dict[str, int]:
     api.call("post", f"/people/{eve}/identity-checks", json={"kind": "customer_identification"})
     api.call("post", f"/engagements/{e2}/communications", json={"direction": "out", "channel": "call", "subject": "Walked through the proposal by phone"})
 
+    # 9. The agency toolset: a setter and closer team, two brands, appointments, milestones, enquiries,
+    # delivery and readiness. Dates are relative to today so the demo always reads as current.
+    def day(offset: int) -> str:
+        return (date.today() + timedelta(days=offset)).isoformat()
+
+    api.call("put", "/agency/profile", json={"profile": "setter_closer"})
+    api.call("post", "/agency/brands", json={"key": "main", "name": "Main brand (synthetic)", "members": ["Nadia Pearce", "Sam Setter"]})
+    api.call("post", "/agency/brands", json={"key": "second", "name": "Second brand (synthetic)", "members": ["Cleo Closer"]})
+    # e4 is mid-purchase: milestones, a delivery owner, specialist checks, readiness and a written instruction.
+    api.call("put", f"/engagements/{e4}/owner", json={"owner": "Cleo Closer"})
+    api.call("put", f"/engagements/{e4}/brand", json={"brand": "main"})
+    api.call("put", f"/engagements/{e4}/milestones/agreement_signed", json={"occurred_on": day(-60)})
+    api.call("put", f"/engagements/{e4}/milestones/retainer_received", json={"occurred_on": day(-58), "value_aud": 5500, "source": "bank statement (synthetic)"})
+    api.call("put", f"/engagements/{e4}/milestones/exchange", json={"occurred_on": day(5)})
+    api.call("put", f"/engagements/{e4}/milestones/settlement", json={"occurred_on": day(30)})
+    api.call("put", f"/engagements/{e4}/specialist-checks/building", json={"status": "done", "note": "Report received (synthetic)"})
+    for key in ("appointment_signed", "scope_agreed", "fees_agreed", "authority_to_bid"):
+        api.call("put", f"/engagements/{e4}/readiness/{key}", json={"status": "done", "evidence_ref": "Signed agreement (synthetic)"})
+    api.call("put", f"/engagements/{e4}/readiness/id_check", json={"status": "not_done", "reviewer": "Compliance officer", "note": "One document still to sight (synthetic)"})
+    api.call("post", f"/engagements/{e4}/benefits", json={"provider": "Reyes Conveyancing (synthetic)", "benefit": "Referral fee (synthetic)", "disclosed": True, "acknowledged": True, "client_chose_freely": True})
+    api.call("post", f"/engagements/{e4}/brief/approvals", json={"approved_by": "Client (synthetic)", "via": "client", "note": "Agreed by phone"})
+    api.call("post", f"/engagements/{e4}/instructions", json={"instruction": "Bid up to the agreed ceiling at auction (synthetic)", "given_by": "Client (synthetic)", "via": "client"})
+    # e2: a held appointment that handed the engagement to the closer, and a booked one still to come.
+    held = api.call("post", f"/engagements/{e2}/appointments", json={"booked_by": "Sam Setter", "host": "Cleo Closer", "attendee": "Client (synthetic)", "scheduled_at": f"{day(-3)}T10:00:00+11:00"})
+    api.call("put", f"/appointments/{held['id']}/outcome", json={"outcome": "held"})
+    api.call("post", f"/engagements/{e3}/appointments", json={"booked_by": "Sam Setter", "host": "Cleo Closer", "scheduled_at": f"{day(2)}T14:00:00+11:00"})
+    api.call("post", f"/engagements/{e3}/pause", json={"reason": "finance", "note": "Waiting on the borrowing estimate (synthetic)"})
+    # Enquiries from a website form: a new person, the same person again, and one that needs review.
+    api.call("post", "/enquiries", json={"source": "website form", "brand": "Second brand (synthetic)", "name": "Dev Patel", "email": "dev.patel@example.com", "mobile": "0400 100 013", "message": "Looking for a three-bedroom home (synthetic)"})
+    api.call("post", "/enquiries", json={"source": "phone call", "name": "Dev Patel", "email": "DEV.PATEL@example.com"})
+    api.call("post", "/enquiries", json={"source": "website form", "name": "Missing Contact (synthetic)"})
+
     return {**api.counts, "households": api.counts["households"], "professionals": 5}
 
 

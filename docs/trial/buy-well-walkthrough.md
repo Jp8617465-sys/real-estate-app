@@ -17,10 +17,23 @@ On the Mac running it: `make demo`, then open http://127.0.0.1:8000. (This erase
 7. **Book a discovery call** on the Kim enquiry: propose times, book one, download the invitation. It sends nothing.
 8. **Feedback** (left menu): write down what was confusing and what is missing.
 
+### The agency toolset (added later; the demo is set up as a team with setters and closers)
+
+These are general tools an agency tailors to its own way of working. Tell us which you would turn off.
+
+9. **Settings** (left menu). The agency is on the "Setter and closer team" profile. Switch to "Solo agent" and see the setter and closer roles disappear, then switch back. Rename a stage, switch off an unused one, add your own readiness checklist item, and look at Brands and teams (two synthetic brands).
+10. **Enquiries.** Three arrived from a website form or a phone call: one opened an opportunity, the same person again was logged on their open engagement without overwriting anything, and one with no contact details is held for review. Log one yourself.
+11. **Appointments and Credit.** On the engagement in the proposal stage, an appointment was booked by Sam Setter for the closer. Booking changed nothing; marking it held handed the engagement to Cleo Closer. Open **Credit**: Sam Setter is credited for the held appointment, separate from who owns the engagement. Try reversing an entry with and without a reason. The page is a list for review, not a payment calculation.
+12. **Milestones.** On the engagement in due diligence, enter or change the exchange and settlement dates and watch the ID-check deadline move. A retainer is its own milestone and never counts as settlement. (The deadline follows the AML/CTF Rules text; it is information, not legal advice.)
+13. **Delivery and Readiness** (same engagement). Who owns delivery, the next milestone, specialist checks (items to track, never advice), brief changes waiting for approval, written instructions, and a client-ready summary of properties reviewed. The readiness checklist shows what is recorded, never that the agency is compliant.
+14. **Conversion and Capacity** (left menu). How enquiries became booked, held and signed clients, and what needs a person; who is carrying how much and what is paused and why. Set your own thresholds: nothing is flagged until you do. These are small synthetic numbers, so the pages say when evidence is thin.
+
 ## What to tell us
 
 - Which step would you do daily? Which would you never use?
 - What do you track that is not here?
+- Do you separate setting appointments from closing? How is a setter credited, and when is it final?
+- Which date do you count as a win: retainer, signed agreement or settlement?
 - What would you need to trust it with a real client?
 
 ## What is not real
