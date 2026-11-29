@@ -30,6 +30,26 @@ def test_seeding_builds_a_realistic_synthetic_agency_through_the_api(client: Tes
     assert all("example.com" in (p["email"] or "example.com") for p in get(client, "/people"))  # no real addresses
 
 
+def test_seeding_shows_the_agency_toolset_working_together(client: TestClient) -> None:
+    seed(client)
+
+    assert get(client, "/agency/config")["profile"] == "setter_closer"
+    assert [b["key"] for b in get(client, "/agency/brands")] == ["main", "second"]
+    engagements = get(client, "/engagements")
+    purchasing = next(e for e in engagements if e["stage"] == "due_diligence")
+    assert get(client, f"/engagements/{purchasing['id']}/milestones")["id_check_deadline"]["date"] is not None
+    assert get(client, f"/engagements/{purchasing['id']}/delivery")["owner"] == "Cleo Closer"
+    assert get(client, f"/engagements/{purchasing['id']}/readiness")["items"][-1]["status"] == "not_done"
+    assert any(e["owner"] == "Cleo Closer" for e in engagements if e["stage"] == "proposal")  # handed off when held
+    credit = get(client, "/credits", **{"from": "2000-01-01", "to": "2999-01-01"})
+    assert {t["credited_to"] for t in credit["totals"]} == {"Sam Setter"} and credit["eligible_held"]
+    capacity = get(client, "/capacity")
+    assert [p["reason"] for p in capacity["paused"]] == ["finance"]
+    enquiries = get(client, "/enquiries")
+    assert {e["outcome"] for e in enquiries} == {"opportunity_opened", "logged_on_open_engagement", "needs_review"}
+    assert get(client, "/funnel", **{"from": "2000-01-01", "to": "2999-01-01"})["steps"][0]["count"] == 1
+
+
 def test_seeding_includes_a_finished_discovery_call_with_its_recorded_values(client: TestClient) -> None:
     seed(client)
 
