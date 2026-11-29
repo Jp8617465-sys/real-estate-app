@@ -5,6 +5,7 @@ import type { components } from "../api/schema";
 import { money, stageLabel, when } from "../format";
 import { BriefPanel } from "./BriefPanel";
 import { TasksPanel } from "./TasksPanel";
+import { MilestonesPanel } from "./MilestonesPanel";
 import { CallPanel } from "./CallPanel";
 import { ProfessionalsPanel } from "./ProfessionalsPanel";
 import { ShortlistPanel } from "./ShortlistPanel";
@@ -189,6 +190,7 @@ export function EngagementPage() {
           </ul>
         )}
       </section>
+      <MilestonesPanel engagementId={engagement.id} />
       <BriefPanel engagementId={engagement.id} />
       <ShortlistPanel engagementId={engagement.id} />
       <ProfessionalsPanel engagementId={engagement.id} />

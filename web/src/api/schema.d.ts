@@ -214,6 +214,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/engagements/{engagement_id}/milestones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Milestones */
+        get: operations["get_milestones_api_v1_engagements__engagement_id__milestones_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/milestones/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Milestone Changes */
+        get: operations["milestone_changes_api_v1_engagements__engagement_id__milestones_changes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/engagements/{engagement_id}/milestones/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Record Milestone */
+        put: operations["record_milestone_api_v1_engagements__engagement_id__milestones__kind__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/engagements/{engagement_id}/professionals": {
         parameters: {
             query?: never;
@@ -1555,6 +1606,21 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** IdCheckDeadline */
+        IdCheckDeadline: {
+            /** Basis */
+            basis: string | null;
+            /** Computed */
+            computed: boolean;
+            /** Date */
+            date: string | null;
+            /** Note */
+            note: string;
+            /** Reason */
+            reason: string | null;
+            /** Rule */
+            rule: string;
+        };
         /** IdentityCheckView */
         IdentityCheckView: {
             /**
@@ -1706,6 +1772,58 @@ export interface components {
             person_id: string;
             /** Started On */
             started_on: string;
+        };
+        /** MilestoneRecord */
+        MilestoneRecord: {
+            /**
+             * Occurred On
+             * Format: date
+             */
+            occurred_on: string;
+            /** Source */
+            source?: string | null;
+            /** Value Aud */
+            value_aud?: number | null;
+        };
+        /** MilestoneVersion */
+        MilestoneVersion: {
+            /**
+             * Occurred On
+             * Format: date
+             */
+            occurred_on: string;
+            /**
+             * Recorded At
+             * Format: date-time
+             */
+            recorded_at: string;
+            /** Source */
+            source: string;
+            /** Value Aud */
+            value_aud: number | null;
+        };
+        /** MilestoneView */
+        MilestoneView: {
+            /** History */
+            history: components["schemas"]["MilestoneVersion"][];
+            /** Kind */
+            kind: string;
+            /** Label */
+            label: string;
+            /** Occurred On */
+            occurred_on: string | null;
+            /** Recorded At */
+            recorded_at: string | null;
+            /** Source */
+            source: string | null;
+            /** Value Aud */
+            value_aud: number | null;
+        };
+        /** Milestones */
+        Milestones: {
+            id_check_deadline: components["schemas"]["IdCheckDeadline"];
+            /** Milestones */
+            milestones: components["schemas"]["MilestoneView"][];
         };
         /** NewBriefValue */
         NewBriefValue: {
@@ -2981,6 +3099,104 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IntakeView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_milestones_api_v1_engagements__engagement_id__milestones_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Milestones"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    milestone_changes_api_v1_engagements__engagement_id__milestones_changes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChangeLogEntry"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_milestone_api_v1_engagements__engagement_id__milestones__kind__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                engagement_id: string;
+                kind: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MilestoneRecord"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Milestones"];
                 };
             };
             /** @description Validation Error */
